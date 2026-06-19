@@ -1,0 +1,2301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CMGT Portfolio Guide</title>
+<style>
+/* ===== CSS RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --hanze-orange: #E87722;
+  --hanze-blue: #1D3557;
+  --cilo-a: #2E86AB;
+  --cilo-b: #2D6A4F;
+  --cilo-c: #7B2D8E;
+  --cilo-d: #C4621A;
+  --cilo-e: #1A8A7D;
+  --cilo-f: #B5332E;
+  --bg: #FAFAFA;
+  --bg-white: #FFFFFF;
+  --text: #2D2D2D;
+  --text-light: #5A5A5A;
+  --border: #E0E0E0;
+  --sidebar-w: 280px;
+  --score-0: #D32F2F;
+  --score-1: #E65100;
+  --score-2: #9E9D24;
+  --score-3: #388E3C;
+  --score-4: #1B5E20;
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: Aptos, Calibri, 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  position: fixed;
+  top: 0; left: 0;
+  width: var(--sidebar-w);
+  height: 100vh;
+  background: var(--hanze-blue);
+  color: #fff;
+  overflow-y: auto;
+  z-index: 100;
+  padding: 0 0 2rem 0;
+  transition: transform 0.3s ease;
+}
+
+.sidebar-header {
+  padding: 1.5rem 1.2rem 1rem;
+  border-bottom: 2px solid rgba(255,255,255,0.15);
+}
+
+.sidebar-header h2 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--hanze-orange);
+  margin-bottom: 0.3rem;
+}
+
+.sidebar-header p {
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+.sidebar nav { padding: 0.8rem 0; }
+
+.sidebar nav a {
+  display: block;
+  padding: 0.5rem 1.2rem;
+  color: rgba(255,255,255,0.85);
+  text-decoration: none;
+  font-size: 0.85rem;
+  border-left: 3px solid transparent;
+  transition: all 0.2s;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  border-left-color: var(--hanze-orange);
+}
+
+.sidebar nav a .nav-num {
+  display: inline-block;
+  width: 1.5rem;
+  color: var(--hanze-orange);
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+/* ===== MAIN CONTENT ===== */
+.main {
+  margin-left: var(--sidebar-w);
+  min-height: 100vh;
+}
+
+/* ===== HERO ===== */
+.hero {
+  background: linear-gradient(135deg, var(--hanze-blue) 0%, #264b7a 100%);
+  color: #fff;
+  padding: 4rem 3rem 3rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0; right: 0;
+  height: 6px;
+  background: var(--hanze-orange);
+}
+
+.hero h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.hero .subtitle {
+  font-size: 1.15rem;
+  opacity: 0.9;
+  margin-bottom: 1rem;
+}
+
+.hero .tagline {
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--hanze-orange);
+  padding: 0.8rem 1.2rem;
+  background: rgba(255,255,255,0.08);
+  border-left: 3px solid var(--hanze-orange);
+  border-radius: 0 6px 6px 0;
+  display: inline-block;
+  margin-top: 0.5rem;
+}
+
+.hero .version {
+  font-size: 0.8rem;
+  opacity: 0.6;
+  margin-top: 1rem;
+}
+
+/* ===== SECTIONS ===== */
+.content-area { padding: 0 3rem 4rem; max-width: 960px; }
+
+section {
+  padding-top: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+section h2 {
+  font-size: 1.6rem;
+  color: var(--hanze-blue);
+  border-bottom: 3px solid var(--hanze-orange);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.2rem;
+}
+
+section h3 {
+  font-size: 1.2rem;
+  color: var(--hanze-blue);
+  margin: 1.5rem 0 0.6rem;
+}
+
+section h4 {
+  font-size: 1rem;
+  color: var(--text);
+  margin: 1rem 0 0.4rem;
+  font-weight: 600;
+}
+
+p { margin-bottom: 0.8rem; }
+
+ul, ol { margin: 0.5rem 0 1rem 1.5rem; }
+li { margin-bottom: 0.35rem; }
+
+/* ===== CARDS ===== */
+.card {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1.2rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+.card h4 { margin-top: 0; }
+
+/* ===== PHASE CARDS ===== */
+.phases-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.phase-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.2rem;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+.phase-card .phase-num {
+  display: inline-block;
+  width: 2.2rem; height: 2.2rem;
+  line-height: 2.2rem;
+  border-radius: 50%;
+  background: var(--hanze-orange);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 0.6rem;
+}
+
+.phase-card h4 {
+  color: var(--hanze-blue);
+  margin: 0.4rem 0 0.3rem;
+  font-size: 1rem;
+}
+
+.phase-card p {
+  font-size: 0.85rem;
+  color: var(--text-light);
+  margin: 0;
+}
+
+.phase-card .duration {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  background: #f0f4f8;
+  color: var(--hanze-blue);
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+/* ===== IS / IS NOT TABLE ===== */
+.is-isnot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.is-col, .isnot-col {
+  background: var(--bg-white);
+  border-radius: 8px;
+  padding: 1.2rem;
+  border: 1px solid var(--border);
+}
+
+.is-col { border-top: 4px solid var(--score-3); }
+.isnot-col { border-top: 4px solid var(--score-0); }
+
+.is-col h4, .isnot-col h4 { margin-top: 0; font-size: 1rem; }
+.is-col h4 { color: var(--score-3); }
+.isnot-col h4 { color: var(--score-0); }
+
+/* ===== MAPPING TABLE ===== */
+table.mapping-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+}
+
+table.mapping-table th {
+  background: var(--hanze-blue);
+  color: #fff;
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+  font-weight: 600;
+}
+
+table.mapping-table td {
+  padding: 0.5rem 0.8rem;
+  border-bottom: 1px solid var(--border);
+}
+
+table.mapping-table tr:nth-child(even) td {
+  background: #f8f9fa;
+}
+
+table.mapping-table .arrow-cell {
+  text-align: center;
+  font-size: 1.2rem;
+  color: var(--hanze-orange);
+}
+
+/* ===== CILO CARDS ===== */
+.cilo-card {
+  background: var(--bg-white);
+  border-radius: 10px;
+  margin-bottom: 2rem;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  border: 1px solid var(--border);
+}
+
+.cilo-header {
+  padding: 1.2rem 1.5rem;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.cilo-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem; height: 3rem;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.25);
+  font-size: 1.5rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.cilo-header h3 {
+  color: #fff;
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.cilo-body { padding: 1.5rem; }
+
+.cilo-body .lo-statement {
+  background: #f8f9fa;
+  border-left: 4px solid;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1.2rem;
+  border-radius: 0 6px 6px 0;
+  font-style: italic;
+  line-height: 1.7;
+}
+
+.cilo-body .narrative-block {
+  margin-bottom: 1.2rem;
+}
+
+.cilo-body .narrative-block h4 { color: var(--hanze-blue); }
+
+/* ===== COLLAPSIBLE ===== */
+.collapsible {
+  margin: 0.8rem 0;
+}
+
+.collapsible-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #f0f4f8;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--hanze-blue);
+  width: 100%;
+  text-align: left;
+  transition: background 0.2s;
+  font-family: inherit;
+}
+
+.collapsible-toggle:hover { background: #e4eaf0; }
+
+.collapsible-toggle .chevron {
+  display: inline-block;
+  transition: transform 0.3s ease;
+  font-size: 0.7rem;
+}
+
+.collapsible-toggle.open .chevron { transform: rotate(90deg); }
+
+.collapsible-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+  padding: 0 1rem;
+}
+
+.collapsible-content.open {
+  max-height: 5000px;
+  padding: 1rem;
+}
+
+/* ===== LEVEL BADGES ===== */
+.level-badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+  margin-right: 0.3rem;
+}
+
+.level-1-bg { background: #5C6BC0; }
+.level-2-bg { background: #7B1FA2; }
+.level-3-bg { background: #283593; }
+
+/* ===== LEVEL BLOCK ===== */
+.level-block {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border-radius: 6px;
+  background: #fafbfc;
+  border: 1px solid var(--border);
+}
+
+.level-block h5 {
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+  color: var(--hanze-blue);
+}
+
+.level-block .desc { font-size: 0.9rem; margin-bottom: 0.5rem; }
+
+.level-block .behaviours {
+  font-size: 0.88rem;
+  color: var(--text-light);
+}
+
+.level-block .behaviours strong { color: var(--text); }
+
+/* ===== EVIDENCE SECTION ===== */
+.evidence-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+}
+
+.evidence-item {
+  padding: 0.4rem 0.6rem;
+  background: #f8f9fa;
+  border-radius: 4px;
+  font-size: 0.88rem;
+  border-left: 3px solid;
+  line-height: 1.5;
+}
+
+.evidence-sub {
+  margin-left: 1.2rem;
+  font-size: 0.85rem;
+  color: var(--text-light);
+  padding: 0.2rem 0;
+}
+
+/* ===== PRO TIP ===== */
+.pro-tip {
+  background: linear-gradient(135deg, #FFF3E0, #FFF8E1);
+  border: 1px solid #FFE0B2;
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+.pro-tip strong {
+  color: var(--hanze-orange);
+}
+
+/* ===== STARRT ===== */
+.starrt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.starrt-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.2rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+.starrt-letter {
+  display: inline-flex;
+  width: 2.2rem; height: 2.2rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--hanze-blue);
+  color: #fff;
+  font-weight: 800;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.starrt-card h4 { margin: 0.3rem 0; font-size: 0.95rem; }
+.starrt-card p { font-size: 0.88rem; margin: 0; color: var(--text-light); }
+
+/* ===== SCORE SCALE ===== */
+.score-scale {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 1rem 0;
+}
+
+.score-bar {
+  display: flex;
+  align-items: stretch;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  min-height: 3.5rem;
+}
+
+.score-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.score-label {
+  display: flex;
+  align-items: center;
+  width: 7rem;
+  padding: 0.4rem 0.6rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.score-desc {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  background: var(--bg-white);
+  flex: 1;
+  font-size: 0.88rem;
+  color: var(--text);
+}
+
+.score-bar.target {
+  border: 2px solid var(--hanze-orange);
+  box-shadow: 0 0 0 2px rgba(232,119,34,0.2);
+}
+
+.score-target-badge {
+  background: var(--hanze-orange);
+  color: #fff;
+  padding: 0.15rem 0.5rem;
+  border-radius: 3px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  margin-left: 0.5rem;
+  white-space: nowrap;
+}
+
+/* ===== COMPARISON GRID ===== */
+.comparison-grid {
+  display: grid;
+  grid-template-columns: auto 1fr 1fr;
+  gap: 0;
+  margin: 1rem 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: 0.88rem;
+}
+
+.comparison-grid .cg-header {
+  background: var(--hanze-blue);
+  color: #fff;
+  padding: 0.6rem 0.8rem;
+  font-weight: 700;
+}
+
+.comparison-grid .cg-cell {
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.comparison-grid .cg-cilo {
+  font-weight: 700;
+  background: #f0f4f8;
+  display: flex;
+  align-items: center;
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ===== CHECKLIST ===== */
+.checklist-group {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.checklist-group h4 {
+  margin-top: 0;
+  color: var(--hanze-blue);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.4rem;
+  margin-bottom: 0.8rem;
+}
+
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.4rem 0;
+  font-size: 0.9rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.check-item input[type="checkbox"] {
+  margin-top: 0.25rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--hanze-orange);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.check-item.checked span {
+  text-decoration: line-through;
+  color: var(--text-light);
+}
+
+.checklist-progress {
+  margin-top: 1rem;
+  padding: 0.8rem;
+  background: #f0f4f8;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.progress-bar-container {
+  width: 100%;
+  height: 8px;
+  background: #ddd;
+  border-radius: 4px;
+  margin-top: 0.4rem;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--hanze-orange);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+/* ===== BLOOM VISUAL ===== */
+.bloom-pyramid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  margin: 1.5rem 0;
+}
+
+.bloom-level {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #fff;
+  padding: 0.5rem;
+  border-radius: 4px;
+  margin-bottom: 2px;
+}
+
+/* ===== BACK TO TOP ===== */
+.back-to-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 3rem;
+  height: 3rem;
+  background: var(--hanze-orange);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.4rem;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  z-index: 200;
+  transition: opacity 0.3s;
+}
+
+.back-to-top.visible { display: flex; }
+
+/* ===== SEARCH ===== */
+.search-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #fff;
+  padding: 0.8rem 3rem;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+
+.search-bar input {
+  width: 100%;
+  max-width: 500px;
+  padding: 0.5rem 1rem 0.5rem 2.2rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23999' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85zm-5.242.656a5 5 0 1 1 0-10 5 5 0 0 1 0 10z'/%3E%3C/svg%3E") 0.7rem center no-repeat;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search-bar input:focus { border-color: var(--hanze-orange); }
+
+.search-highlight { background: #FFEB3B; padding: 0 2px; border-radius: 2px; }
+
+/* ===== MOBILE TOGGLE ===== */
+.mobile-toggle {
+  display: none;
+  position: fixed;
+  top: 0.8rem;
+  left: 0.8rem;
+  z-index: 150;
+  background: var(--hanze-blue);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 0.7rem;
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 900px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .main { margin-left: 0; }
+  .hero { padding: 3rem 1.5rem 2rem; }
+  .hero h1 { font-size: 1.6rem; }
+  .content-area { padding: 0 1.5rem 3rem; }
+  .search-bar { padding: 0.8rem 1.5rem; }
+  .mobile-toggle { display: block; }
+  .is-isnot { grid-template-columns: 1fr; }
+  .phases-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 600px) {
+  .phases-grid { grid-template-columns: 1fr; }
+  .starrt-grid { grid-template-columns: 1fr; }
+  .comparison-grid { font-size: 0.8rem; }
+}
+
+/* ===== PRINT ===== */
+@media print {
+  .sidebar, .mobile-toggle, .back-to-top, .search-bar { display: none !important; }
+  .main { margin-left: 0; }
+  .hero { padding: 2rem; }
+  .content-area { padding: 0 1rem; max-width: 100%; }
+  .collapsible-content { max-height: none !important; padding: 1rem !important; overflow: visible !important; }
+  .cilo-card { break-inside: avoid; }
+  section { break-before: auto; }
+  body { font-size: 11pt; }
+}
+
+/* ===== SIDEBAR OVERLAY FOR MOBILE ===== */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 99;
+}
+
+.sidebar-overlay.visible { display: block; }
+</style>
+</head>
+<body>
+
+<!-- Mobile toggle -->
+<button class="mobile-toggle" onclick="toggleSidebar()" aria-label="Toggle navigation">&#9776;</button>
+<div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h2>Portfolio Guide</h2>
+    <p>CMGT Validation Track</p>
+  </div>
+  <nav>
+    <a href="#welcome"><span class="nav-num">1</span> Welcome</a>
+    <a href="#process"><span class="nav-num">2</span> The Validation Process</a>
+    <a href="#schema-change"><span class="nav-num">3</span> Old vs New Schema</a>
+    <a href="#cilos"><span class="nav-num">4</span> The Six CILOs</a>
+    <a href="#cilo-a" style="padding-left:2.5rem;font-size:0.8rem;">A - Organising</a>
+    <a href="#cilo-b" style="padding-left:2.5rem;font-size:0.8rem;">B - Contextualising</a>
+    <a href="#cilo-c" style="padding-left:2.5rem;font-size:0.8rem;">C - Exploring</a>
+    <a href="#cilo-d" style="padding-left:2.5rem;font-size:0.8rem;">D - Executing</a>
+    <a href="#cilo-e" style="padding-left:2.5rem;font-size:0.8rem;">E - Futures</a>
+    <a href="#cilo-f" style="padding-left:2.5rem;font-size:0.8rem;">F - Self-Fashioning</a>
+    <a href="#portfolio-steps"><span class="nav-num">5</span> Building Your Portfolio</a>
+    <a href="#starrt"><span class="nav-num">6</span> The STARRT Method</a>
+    <a href="#portfolio-structure"><span class="nav-num">7</span> Portfolio Structure</a>
+    <a href="#levels"><span class="nav-num">8</span> Level 1 vs Level 2</a>
+    <a href="#scoring"><span class="nav-num">9</span> The Scoring System</a>
+    <a href="#validation-day"><span class="nav-num">10</span> Validation Day</a>
+    <a href="#pitfalls"><span class="nav-num">11</span> Common Pitfalls</a>
+    <a href="#checklist"><span class="nav-num">12</span> Checklist</a>
+  </nav>
+</aside>
+
+<!-- Main content -->
+<div class="main">
+
+  <!-- Hero -->
+  <header class="hero">
+    <h1>CMGT Portfolio Guide</h1>
+    <p class="subtitle">Your guide to building a compelling validation portfolio</p>
+    <div class="tagline">You are not starting from scratch - you are proving what you already know.</div>
+    <p class="version">v2.0 - June 2026</p>
+  </header>
+
+  <!-- Search bar -->
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search this guide..." oninput="handleSearch(this.value)">
+  </div>
+
+  <div class="content-area">
+
+    <!-- ==================== 1. WELCOME ==================== -->
+    <section id="welcome">
+      <h2>1. Welcome</h2>
+
+      <p>Welcome to the CMGT Fast Track validation programme. This guide is your roadmap for building a portfolio that demonstrates your professional competencies against the Creative Media and Game Technologies curriculum.</p>
+
+      <h3>Who is this guide for?</h3>
+      <p>This guide is written for professionals entering the CMGT Fast Track validation track - specifically for experienced practitioners from the Simulatie Centrum Maritiem (SCM) of the Royal Netherlands Navy and similar organisations. You bring years of hands-on experience in game development, simulation, creative media, and related fields.</p>
+
+      <h3>What you will learn</h3>
+      <ul>
+        <li>How the validation process works from start to finish</li>
+        <li>What the six Course-Independent Learning Outcomes (CILOs) mean in professional context</li>
+        <li>How to identify, collect, and present evidence from your work experience</li>
+        <li>How to write effective reflections that connect your experience to academic criteria</li>
+        <li>How to prepare for Validation Day</li>
+      </ul>
+
+      <h3>Key terminology</h3>
+      <p>Throughout this guide, we use the term <strong>CILO</strong> (Course-Independent Learning Outcome). This is the English equivalent of what in Dutch is called a <strong>LOL</strong> (leerwegonafhankelijke leeruitkomst). Because CMGT is an English-language programme, we use CILO as the primary term. When you see references to LOLs in other Hanze documents, these refer to the same concept.</p>
+
+      <h3>Key message</h3>
+      <div class="card" style="border-left: 4px solid var(--hanze-orange);">
+        <p style="font-size: 1.05rem; margin: 0;"><strong>You are not starting from scratch - you are proving what you already know.</strong></p>
+        <p style="margin: 0.5rem 0 0;">Validation is about recognition. You have already done the work. Now you need to make that work visible, structured, and connected to the CMGT learning outcomes. This guide shows you how.</p>
+      </div>
+
+      <h3>What is new in version 2?</h3>
+      <p>This version reflects the <strong>definitive CILO schema established on 21 May 2026</strong>. The previous version used a 7-competency model (A through G). The programme has now adopted a 6-CILO model (A through F) with some significant rearrangements. Section 3 explains exactly what changed and why. All CILO descriptions, evidence guidance, and level descriptions have been updated accordingly.</p>
+
+      <h3>Timeline</h3>
+      <p>The full validation process takes approximately <strong>14-18 weeks of active portfolio building</strong>, with 16-20 hours per week of focused work. For candidates with an MBO background, the total trajectory (including any gap-filling study plan) may take up to 3 years. For candidates with prior HBO experience, the trajectory is typically <strong>1-2.5 years</strong>. The first cohort of approximately 10 candidates from SCM is expected to start in September 2026.</p>
+    </section>
+
+    <!-- ==================== 2. UNDERSTANDING THE PROCESS ==================== -->
+    <section id="process">
+      <h2>2. Understanding the Validation Process</h2>
+
+      <h3>The four phases</h3>
+      <div class="phases-grid">
+        <div class="phase-card">
+          <div class="phase-num">1</div>
+          <h4>Onboarding</h4>
+          <p>Getting to know the programme, the criteria, and your assessors</p>
+          <span class="duration">2-3 weeks</span>
+        </div>
+        <div class="phase-card">
+          <div class="phase-num">2</div>
+          <h4>Portfolio Building</h4>
+          <p>Collecting evidence, writing reflections, assembling your portfolio</p>
+          <span class="duration">8-10 weeks</span>
+        </div>
+        <div class="phase-card">
+          <div class="phase-num">3</div>
+          <h4>Validation Day</h4>
+          <p>Presenting your portfolio, demonstrating your work, and participating in a criterion-referenced interview</p>
+          <span class="duration">1 day</span>
+        </div>
+        <div class="phase-card">
+          <div class="phase-num">4</div>
+          <h4>Study Plan</h4>
+          <p>Based on results, determining which CILOs still need development</p>
+          <span class="duration">2-3 weeks</span>
+        </div>
+      </div>
+
+      <h3>What validation IS and IS NOT</h3>
+      <div class="is-isnot">
+        <div class="is-col">
+          <h4>Validation IS</h4>
+          <ul>
+            <li>Recognition of your professional experience as valid proof of learning</li>
+            <li>A structured process to demonstrate competence at a defined level</li>
+            <li>Evidence-based assessment by qualified assessors</li>
+            <li>A personalised route through the curriculum based on what you already know</li>
+          </ul>
+        </div>
+        <div class="isnot-col">
+          <h4>Validation IS NOT</h4>
+          <ul>
+            <li>A shortcut or fast pass to a degree</li>
+            <li>An automatic pass based on years of experience alone</li>
+            <li>A replacement for the graduation project or internship</li>
+            <li>Less rigorous than regular assessment - the bar is the same</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Your support team</h3>
+      <div class="card">
+        <p><strong>Coordinator</strong> - manages the overall programme logistics, scheduling, and administrative process.</p>
+        <p><strong>Coach</strong> - your personal guide throughout the portfolio building process. The coach helps you identify evidence, improve your reflections, and prepare for Validation Day. The coach does <em>not</em> assess you.</p>
+        <p style="margin-bottom:0;"><strong>Assessor</strong> - the qualified evaluator who scores your portfolio and conducts your assessment. The assessor is always a different person from your coach, ensuring independent evaluation.</p>
+      </div>
+    </section>
+
+    <!-- ==================== 3. SCHEMA CHANGE ==================== -->
+    <section id="schema-change">
+      <h2>3. What Changed: Old vs New CILO Schema</h2>
+
+      <p>The CMGT programme revised its learning outcome structure in May 2026. Understanding what changed helps you navigate any older documents or rubrics you may encounter.</p>
+
+      <h3>Summary of changes</h3>
+      <ul>
+        <li>The programme moved from <strong>7 competencies (A-G)</strong> to <strong>6 CILOs (A-F)</strong>.</li>
+        <li>Several competencies were renamed to better reflect their scope.</li>
+        <li>Two old competencies (B: Developing and Programming, and D: Inquiring and Evaluating) were <strong>merged</strong> into one new CILO (D: Executing and Implementing).</li>
+        <li>The letter assignments changed significantly - for example, what was old A is now new B, what was old E is now new A.</li>
+      </ul>
+
+      <h3>Mapping table: old to new</h3>
+      <table class="mapping-table">
+        <thead>
+          <tr><th>Old</th><th>Old Name (TER 2025-2026)</th><th></th><th>New</th><th>New Name (May 2026)</th><th>What Changed</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>A</strong></td><td>Contextualising and Framing</td><td class="arrow-cell">&rarr;</td><td><strong>B</strong></td><td>Contextualising and Framing</td><td>Letter changed from A to B. Content largely the same.</td></tr>
+          <tr><td><strong>B</strong></td><td>Developing and Programming</td><td class="arrow-cell">&rarr;</td><td><strong>D</strong></td><td>Executing and Implementing</td><td>Merged with old D. Now covers both technical construction and evaluation.</td></tr>
+          <tr><td><strong>C</strong></td><td>Visualising and Prototyping</td><td class="arrow-cell">&rarr;</td><td><strong>C</strong></td><td>Exploring and Ideating</td><td>Same letter. Renamed to emphasise exploration and ideation.</td></tr>
+          <tr><td><strong>D</strong></td><td>Inquiring and Evaluating</td><td class="arrow-cell">&rarr;</td><td><strong>D</strong></td><td>Executing and Implementing</td><td>Merged with old B into new D.</td></tr>
+          <tr><td><strong>E</strong></td><td>Organising and Implementing</td><td class="arrow-cell">&rarr;</td><td><strong>A</strong></td><td>Organising and Managing</td><td>Moved from E to A. Renamed (Implementing to Managing).</td></tr>
+          <tr><td><strong>F</strong></td><td>Futures Innovating</td><td class="arrow-cell">&rarr;</td><td><strong>E</strong></td><td>Futures Innovating</td><td>Moved from F to E. Name unchanged.</td></tr>
+          <tr><td><strong>G</strong></td><td>Self-fashioning</td><td class="arrow-cell">&rarr;</td><td><strong>F</strong></td><td>Self-Fashioning</td><td>Moved from G to F. Content unchanged.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Why it matters</h3>
+      <p>Older documents you encounter - rubrics, study guides, or resources from the TER 2025-2026 - may still reference the old letter schema. This guide uses the <strong>current schema (A-F, established May 2026)</strong> throughout. When in doubt, use the table above to translate, or ask your validation coach.</p>
+
+      <div class="card" style="border-left: 4px solid var(--hanze-orange);">
+        <p style="margin: 0;"><strong>Reassurance:</strong> existing rubrics (GTVP24PPP, NTE, NTA) may still reference the old letter schema internally. The assessment team will handle the translation. You do not need to worry about mapping errors - just make sure your own portfolio uses the current A-F schema.</p>
+      </div>
+    </section>
+
+    <!-- ==================== 4. THE SIX CILOs ==================== -->
+    <section id="cilos">
+      <h2>4. The Six CILOs</h2>
+      <p>The CMGT curriculum is structured around six Course-Independent Learning Outcomes (CILOs), labelled A through F. Each CILO represents a core professional competency. Your portfolio must demonstrate that you have achieved these competencies through your professional work.</p>
+      <p>For each CILO below, we provide: (1) the official learning outcome statement, (2) a narrative explaining why it matters, (3) what it looks like at different levels, (4) what kind of evidence to collect, and (5) concrete examples.</p>
+
+      <!-- ===== CILO A ===== -->
+      <div class="cilo-card" id="cilo-a">
+        <div class="cilo-header" style="background: var(--cilo-a);">
+          <div class="cilo-letter">A</div>
+          <h3>Organising and Managing</h3>
+        </div>
+        <div class="cilo-body">
+          <div class="lo-statement" style="border-left-color: var(--cilo-a);">
+            The starting CMGT professional is able to plan, manage and communicate process-based projects as part of a team to make professional products. They are able to work cooperatively in a self-assured, independent manner, and display a professional commitment to ethical practice on a daily basis.
+          </div>
+
+          <div class="narrative-block">
+            <h4>Why this matters</h4>
+            <p>Working together is foundational to creative industries. Agile methodologies, code reviews, pair programming, brainstorming, co-creation are all core working practices in the creative industries domain. Working together successfully requires documentation of practices, developing relationships and mobilising systems to align the team, have a shared understanding and crafting a coherent vision.</p>
+          </div>
+
+          <div class="narrative-block">
+            <h4>What this looks like in your work</h4>
+            <p>Think about your project management experience. How do you plan sprints, coordinate with team members, handle conflicts, and deliver results within constraints? Even solo work counts if you can show a structured, process-based approach. At SCM, consider how you managed simulation development projects, coordinated with Navy stakeholders, or led team processes.</p>
+          </div>
+
+          <!-- Level descriptions -->
+          <div class="collapsible">
+            <button class="collapsible-toggle" onclick="toggleCollapsible(this)">
+              <span class="chevron">&#9654;</span> Level Descriptions (1, 2, 3)
+            </button>
+            <div class="collapsible-content">
+              <div class="level-block">
+                <h5><span class="level-badge level-1-bg">Level 1</span> Foundation</h5>
+                <p class="desc">The student shows awareness of a given situation, a willingness to listen, and actively participates in the team process.</p>
+                <p class="desc"><strong>Nature of task:</strong> Complicated, structured, applies known methods in line with defined standards (e.g. being able to work in a team and understanding industry standard working processes). <strong>Context:</strong> Defined, bounded, discrete (working on pre-defined tasks and time-limited projects). <strong>Independence:</strong> Under supervision (working under a trainer or coach in a team).</p>
+                <div class="behaviours">
+                  <strong>Observable behaviours:</strong>
+                  <ul>
+                    <li>Operates and performs within a team, using the team's diversity and contributing to team meetings</li>
+                    <li>Can plan, implement, monitor and manage process-based projects in a simple, structured context</li>
+                    <li>Can work using industry-standard methodologies in a simple, structured context</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="level-block">
+                <h5><span class="level-badge level-2-bg">Level 2</span> Advanced</h5>
+                <p class="desc">The student is able to share values with others through active teamwork, resolves conflicts and shows commitment to the team.</p>
+                <p class="desc"><strong>Nature of task:</strong> Complex, structured, applies known methods to different contexts (e.g. applying industry standard working models to smaller contexts and valuing different perspectives to improve team performance). <strong>Context:</strong> Definable, complex, real-world/workplace with supervision (working on longer projects, or projects where the problem is complex and not clearly demarcated). <strong>Independence:</strong> Limited but existing supervision (working with clients or product owners).</p>
+                <div class="behaviours">
+                  <strong>Observable behaviours:</strong>
+                  <ul>
+                    <li>Acts and performs within a team, valuing the team's diversity and facilitating contributions of team members</li>
+                    <li>Can work using industry-standard methodologies under guidance</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="level-block">
+                <h5><span class="level-badge level-3-bg">Level 3</span> Professional</h5>
+                <p class="desc">Works cooperatively in a self-assured, independent manner, displaying professional commitment to ethical practice on a daily basis.</p>
+                <p class="desc"><strong>Nature of task:</strong> Complex, unstructured, improves methods and synthesises standards (e.g. working on interdisciplinary or transdisciplinary projects). <strong>Context:</strong> Unknown, complex, multidisciplinary and interdisciplinary in the workplace (working with clients and stakeholders on long-term or exploratory projects). <strong>Independence:</strong> Works independently with accountability (self-organisation as a team and co-creation with stakeholders).</p>
+                <div class="behaviours">
+                  <strong>Observable behaviours:</strong>
+                  <ul>
+                    <li>Collaborates and performs within a team, synthesising diverse team perspectives and fostering a constructive team climate</li>
+                    <li>Is able to synthesize and execute appropriate team methodologies in complex and ambiguous contexts</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Evidence -->
+          <div class="collapsible">
+            <button class="collapsible-toggle" onclick="toggleCollapsible(this)" style="border-left: 3px solid var(--cilo-a);">
+              <span class="chevron">&#9654;</span> Evidence to Collect (Detailed)
+            </button>
+            <div class="collapsible-content">
+              <div class="evidence-grid">
+                <div class="evidence-item" style="border-left-color: var(--cilo-a);">Group Contract / Cooperation agreement and discussion of how it worked</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-a);">Team Canvas</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-a);">Team Analysis</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-a);">Team Building Exercise</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-a);">Communication / Organisation Tools</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-a);">Evidence of supporting others in the team</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-a);">Project planning documents</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-a);">Project management documentation (e.g. Agile working methods)</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-a);">Evidence of taking initiative in the team or your role in the team process</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-a);">Diaries or accounts of what happened during the project</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-a);">Lean Canvas, Retrospective documentation</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-a);">Business Model Canvas</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-a);">Milestone planning and business planning</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-a);">Scrum-related material:
+                  <div class="evidence-sub">Reflection on Scrum Roles</div>
+                  <div class="evidence-sub">User Stories with acceptance criteria</div>
+                  <div class="evidence-sub">Sprint Planning documents</div>
+                  <div class="evidence-sub">Sprint Reviews (with Client)</div>
+                  <div class="evidence-sub">Burndown Charts</div>
+                  <div class="evidence-sub">Retrospectives</div>
+                </div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-a);">Process documentation showing your structured approach</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-a);">Colleague testimonials or peer feedback on your team role</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-a);">Meeting notes showing your coordination or facilitation role</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pro-tip">
+            <strong>Pro tip:</strong> Even if you worked solo at SCM, show how you organised your work in a structured process. Self-management in a military context is strong evidence. Also think about project boards (Jira, Trello, Azure DevOps) you may have used.
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== CILO B ===== -->
+      <div class="cilo-card" id="cilo-b">
+        <div class="cilo-header" style="background: var(--cilo-b);">
+          <div class="cilo-letter">B</div>
+          <h3>Contextualising and Framing</h3>
+        </div>
+        <div class="cilo-body">
+          <div class="lo-statement" style="border-left-color: var(--cilo-b);">
+            The starting CMGT professional is able to research the boundaries, scope, and requirements of a problem prior to exploring solutions. They can make judgements about the value of ideas or materials, and can build products from diverse elements, with emphasis on creating new meanings or ways of looking at the world.
+          </div>
+
+          <div class="narrative-block">
+            <h4>Why this matters</h4>
+            <p>All problem solving begins with understanding the limits within which the problem operates - with demarcating the problem space. What is already known? What has been tried before? What are the stakeholders' expectations? What are the technological limitations? What is required, and what is the space for exploring, developing, and delivering, taking into account wider social needs and expectations? Attempting to solve problems without first demarcating the problem space leads to solutions that do not address the problem thoroughly.</p>
+          </div>
+
+          <div class="narrative-block">
+            <h4>What this looks like in your work</h4>
+            <p>Think of times you researched a problem before jumping to solutions. Client briefs you analysed, user needs assessments, research that shaped your design decisions. At SCM, consider how you scoped simulation requirements, analysed Navy training needs, or investigated what technologies would be appropriate for a specific use case.</p>
+          </div>
+
+          <div class="collapsible">
+            <button class="collapsible-toggle" onclick="toggleCollapsible(this)">
+              <span class="chevron">&#9654;</span> Level Descriptions (1, 2, 3)
+            </button>
+            <div class="collapsible-content">
+              <div class="level-block">
+                <h5><span class="level-badge level-1-bg">Level 1</span> Foundation</h5>
+                <p class="desc">The student is able to recall previous information and can comprehend and interpolate problems and interpret them in their own words.</p>
+                <p class="desc"><strong>Nature of task:</strong> Complicated, structured, applies known methods in line with defined standards (e.g. using and understanding relevant research methods or technical tools). <strong>Context:</strong> Defined, bounded, discrete (comprehending tools or methods on a surface level or for specific uses). <strong>Independence:</strong> Under supervision (working under a trainer or coach towards a defined goal).</p>
+                <div class="behaviours">
+                  <strong>Observable behaviours:</strong>
+                  <ul>
+                    <li>Identifies own and others' assumptions under guidance to address a simple, structured problem</li>
+                    <li>Is aware of the impact their solutions might have and can articulate them in their process</li>
+                    <li>Demonstrates understanding of relevant visualisation techniques</li>
+                    <li>Is aware of the impact of existing technologies and their consequences</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="level-block">
+                <h5><span class="level-badge level-2-bg">Level 2</span> Advanced</h5>
+                <p class="desc">The student is able to use a concept in a new situation or apply what was learned in the classroom into novel situations in the workplace.</p>
+                <p class="desc"><strong>Nature of task:</strong> Complex, structured, applies known methods to different contexts (e.g. troubleshooting an application by using logical deduction and reasoning, collecting research from multiple different stakeholders or analysing research findings and applying them to actionable requirements). <strong>Context:</strong> Definable, complex, real-world/workplace with supervision (projects for clients, complex cases with multiple stakeholders or using heretofore unknown technologies). <strong>Independence:</strong> Limited but existing supervision (working with clients or product owners on problems that are not clearly demarcated).</p>
+                <div class="behaviours">
+                  <strong>Observable behaviours:</strong>
+                  <ul>
+                    <li>Analyses own and others' assumptions and evaluates the relevance of contexts when developing a solution to a complex but structured problem</li>
+                    <li>Considers contextual factors in the implementation of their solutions</li>
+                    <li>Can make use of relevant visualisation techniques</li>
+                    <li>Can experiment with different solutions and reflect upon their impacts and consequences</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="level-block">
+                <h5><span class="level-badge level-3-bg">Level 3</span> Professional</h5>
+                <p class="desc">Makes judgements about the value of ideas or materials, builds products from diverse elements, creating new meanings or ways of looking at the world.</p>
+                <p class="desc"><strong>Nature of task:</strong> Complex, unstructured, improves methods and synthesises standards (e.g. selecting the right solution, designing a tool to perform a complex task, satisfy a need or addressing multifactor research problems). <strong>Context:</strong> Unknown, complex, multidisciplinary and interdisciplinary in the workplace (working with clients and stakeholders on long-term or exploratory projects or working with experimental technologies). <strong>Independence:</strong> Works independently with accountability (working with a client or product owner as external consultant or subject matter expert).</p>
+                <div class="behaviours">
+                  <strong>Observable behaviours:</strong>
+                  <ul>
+                    <li>Integrates own and others' perspectives to develop an informed solution to a complex and ambiguous problem</li>
+                    <li>Assesses the impact of their solution and its implementation on the context in which it will be deployed or operated</li>
+                    <li>Can coherently visualise and produce technological solutions</li>
+                    <li>Considers the consequences and impact of their solutions and iterates them to achieve desired futures</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="collapsible">
+            <button class="collapsible-toggle" onclick="toggleCollapsible(this)" style="border-left: 3px solid var(--cilo-b);">
+              <span class="chevron">&#9654;</span> Evidence to Collect (Detailed)
+            </button>
+            <div class="collapsible-content">
+              <div class="evidence-grid">
+                <div class="evidence-item" style="border-left-color: var(--cilo-b);">Data analysis of the target audience (surveys, analytics, demographics)</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-b);">Focus groups with the target audience</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-b);">Interviews with the target audience</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-b);">Other types of field research with the target audience</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-b);">Pictures and explanation of the research activities undertaken</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-b);">Conceptual models:
+                  <div class="evidence-sub">Causal Layered Analysis - visualised (Iceberg, Tree, Other)</div>
+                  <div class="evidence-sub">Document with Causal Layered Analysis connection to project</div>
+                  <div class="evidence-sub">Analysis of assumptions behind future trends</div>
+                  <div class="evidence-sub">Application of information behind future trends</div>
+                  <div class="evidence-sub">Materials covered or work done in classes and how it informs the project</div>
+                  <div class="evidence-sub">Visualisations of theories used to compare or select possible solutions</div>
+                  <div class="evidence-sub">Backcasting documentation of a future scenario</div>
+                  <div class="evidence-sub">Classification of games documentation and/or visualisation</div>
+                </div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-b);">Framing through existing models, 4 quadrants exercise</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-b);">Value Proposition Canvas</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-b);">Empathy Map / Persona documents</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-b);">Theory of Pervasiveness documented and/or visualised</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-b);">Interview from the future / Artifacts from the future</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-b);">Analysis of key assumptions</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-b);">Superfan screeners, Job/Habit stories</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-b);">Core learning loops</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-b);">Study of similar products / previous solutions</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-b);">Gamer motivation research and target audience research</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-b);">Technical research (design patterns, modelling paradigms, device-specific affordances, software comparison)</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-b);">Design principles and design methodologies documentation</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-b);">Problem definition and analysis:
+                  <div class="evidence-sub">Research questions</div>
+                  <div class="evidence-sub">Problem statements</div>
+                  <div class="evidence-sub">Analysis of findings</div>
+                  <div class="evidence-sub">Design requirements</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pro-tip">
+            <strong>Pro tip:</strong> Look for moments where you explicitly justified a direction based on research or analysis, not just intuition. At SCM, your analysis of Navy training requirements is excellent evidence. Scoping documents, requirements analyses, and technology comparison reports are gold.
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== CILO C ===== -->
+      <div class="cilo-card" id="cilo-c">
+        <div class="cilo-header" style="background: var(--cilo-c);">
+          <div class="cilo-letter">C</div>
+          <h3>Exploring and Ideating</h3>
+        </div>
+        <div class="cilo-body">
+          <div class="lo-statement" style="border-left-color: var(--cilo-c);">
+            The starting CMGT professional is able to experiment with digital tools and ideate possible solution directions, in order to address a problem statement or design brief. They can judge different solutions on their relevance and utility and use logical reasoning and deduction to create a new perspective on the problem and the possible solutions.
+          </div>
+
+          <div class="narrative-block">
+            <h4>Why this matters</h4>
+            <p>Creating innovative solutions requires exploring the possibility space: having defined the problem, what can be done? What options are there? How might a solution be configured that meets the defined needs? Exploring the range of possibilities, showing curiosity and experimenting with tools are essential skills when faced with complex problems.</p>
+          </div>
+
+          <div class="narrative-block">
+            <h4>What this looks like in your work</h4>
+            <p>Visual design work, prototypes, mockups, concept art, experimentation with tools and technologies. At SCM, think about early-stage development: concept art for simulations, moodboards, experimentation with game engines or hardware, the ideation phase before committing to a solution.</p>
+          </div>
+
+          <div class="collapsible">
+            <button class="collapsible-toggle" onclick="toggleCollapsible(this)">
+              <span class="chevron">&#9654;</span> Level Descriptions (1, 2, 3)
+            </button>
+            <div class="collapsible-content">
+              <div class="level-block">
+                <h5><span class="level-badge level-1-bg">Level 1</span> Foundation</h5>
+                <p class="desc">The student can recall previously learnt knowledge in the exploration of a problem and possible solution directions.</p>
+                <p class="desc"><strong>Nature of task:</strong> Complicated, structured, applies known methods in line with defined standards (e.g. deconstructing complex problems into smaller parts and using tools to facilitate in this, or setting up complicated tools under guidance). <strong>Context:</strong> Defined, bounded, discrete (exploring a limited set of tools and techniques bounded by a trainer or coach). <strong>Independence:</strong> Under supervision (working under a trainer or coach towards a defined goal with limited experimentation of a provided set of tools or methods).</p>
+                <div class="behaviours">
+                  <strong>Observable behaviours:</strong>
+                  <ul>
+                    <li>Knows and can reproduce appropriate prototyping methods</li>
+                    <li>Can elaborate under guidance simple digital prototypes</li>
+                    <li>Can reproduce appropriate technical solutions</li>
+                    <li>Can identify appropriate technical solutions to address a brief or assignment</li>
+                    <li>Can ideate a concept relevant to the problem context</li>
+                    <li>Infers and indicates concepts and solutions to complex problems</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="level-block">
+                <h5><span class="level-badge level-2-bg">Level 2</span> Advanced</h5>
+                <p class="desc">Discovers new ways of using existing tools and concepts to solve challenges. Able to use newly acquired knowledge to solve complex problems in novel ways.</p>
+                <p class="desc"><strong>Nature of task:</strong> Complex, structured (using tools and technologies to create and analyse different solutions for their viability, applying knowledge of existing tools to understand and use new tools). <strong>Context:</strong> Definable, complex, real-world/workplace with supervision (working with clients, using existing technologies in new ways, or working with tools specific to the client or context). <strong>Independence:</strong> Limited but existing supervision (working with clients, stakeholders on problems that might not have off the shelf solutions).</p>
+                <div class="behaviours">
+                  <strong>Observable behaviours:</strong>
+                  <ul>
+                    <li>Employs appropriate prototyping methods to develop digital interactive prototypes</li>
+                    <li>Elaborates digital prototypes using appropriate methods and techniques</li>
+                    <li>Alters and differentiates technical solutions using identified improvements</li>
+                    <li>Compares and selects appropriate technical solutions to satisfy complex problems</li>
+                    <li>Constructs concepts and relates these to relevant theory and user needs</li>
+                    <li>Experiments with innovative concepts to address complex or complicated situations</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="level-block">
+                <h5><span class="level-badge level-3-bg">Level 3</span> Professional</h5>
+                <p class="desc">Judges different solutions on relevance and utility. Uses logical reasoning and deduction to create new perspectives on the problem and the possible solutions.</p>
+                <p class="desc"><strong>Nature of task:</strong> Complex, unstructured, improves methods and synthesises standards (comparing, contrasting and evaluating different solution directions to complex problems based on requirements; designing and synthesising workflows or tools to make new solutions possible). <strong>Context:</strong> Unknown, complex, multidisciplinary and interdisciplinary in the workplace (working with clients, audiences and stakeholders to create a new understanding or develop a new workflow for a specific need, design brief or problem). <strong>Independence:</strong> Works independently with accountability (working with a client or product owner as external consultant or subject matter expert).</p>
+                <div class="behaviours">
+                  <strong>Observable behaviours:</strong>
+                  <ul>
+                    <li>Modifies and transforms appropriate prototyping methods to develop digital interactive products</li>
+                    <li>Independently experiments with digital prototypes to elaborate concepts</li>
+                    <li>Combines and compiles digital technologies to improve technical solutions</li>
+                    <li>Reframes technical solutions based on appropriate research and analysis to serve a wider goal</li>
+                    <li>Composes innovative concepts and justifies these with relevant theories and co-created ideas</li>
+                    <li>Designs innovative concepts that address ambiguous situations</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="collapsible">
+            <button class="collapsible-toggle" onclick="toggleCollapsible(this)" style="border-left: 3px solid var(--cilo-c);">
+              <span class="chevron">&#9654;</span> Evidence to Collect (Detailed)
+            </button>
+            <div class="collapsible-content">
+              <div class="evidence-grid">
+                <div class="evidence-item" style="border-left-color: var(--cilo-c);">Concept art (e.g. illustrations, animations, storyboards, graphic design)</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-c);">Structured experimentation with game technologies (e.g. lighting, game mechanics, networking, input devices, hardware, AR, VR)</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-c);">Working models or code, interactive animations, GIF animations</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-c);">Video of prototypes/experiments with narration of your contribution</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-c);">3D printing or laser cutting experimentation</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-c);">Digital interactive addons (e.g. P5JS, Micro:bit)</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-c);">Tutorials followed, AI models used, examples downloaded and run</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-c);">Sketches (paper or digital), greyboxes of levels and mechanics</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-c);">Visual concepts (characters, level, gameplay mechanics) - sketches, GIFs, videos</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-c);">Stylesheets, moodboards, references</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-c);">Screen captures of experiments running or the editor</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-c);">Personal art and programming experiments using tools not covered in the course</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-c);">OnePagers, flow charts, MDA framework tools</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-c);">Use of concepting techniques</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-c);">Story structure and character definitions</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-c);">UI choices and how they align with design brief</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-c);">Diegetic sound design</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-c);">Other design elements that address the design brief</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-c);">Evidence of the process of selecting appropriate tools</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-c);">Evidence of solving a specific technical or functional problem</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-c);">Technical experiments used to construct or select solutions, subroutines to develop solutions</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-c);">Ideation and concept development:
+                  <div class="evidence-sub">Alternative concepts</div>
+                  <div class="evidence-sub">One-pagers</div>
+                  <div class="evidence-sub">Personal programming experiments providing insights toward a solution</div>
+                </div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-c);">Project files with description of process, insights gained, and challenges overcome</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-c);">Evidence of API use in product</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-c);">Designing and applying design patterns (e.g. UML, state machines)</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-c);">Advanced techniques:
+                  <div class="evidence-sub">Lighting (light probes, baking), shaders, particle systems</div>
+                  <div class="evidence-sub">Complex rigging</div>
+                  <div class="evidence-sub">Procedural content generation</div>
+                  <div class="evidence-sub">Experimentation with different engines/frameworks</div>
+                  <div class="evidence-sub">Physics, AI implementations</div>
+                  <div class="evidence-sub">Full feature or partial feature of product, e.g. code blocks</div>
+                </div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-c);">Animated UIs in game engine, modular characters</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-c);">Visual guides / art bible based on client/target audience requirements</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-c);">Style guide and mood boards for the solution (e.g. character, architecture, environments, properties)</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-c);">Interactive design and implementation of UI (wireframe, lo-fi, hi-fi validation)</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-c);">Personal assets/art visualisation and rendering experiments using tools not covered in the course</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pro-tip">
+            <strong>Pro tip:</strong> Include work at different stages - from rough sketches to polished output. This shows your process, not just your end results. Assessors want to see how you think, not just what you produce.
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== CILO D ===== -->
+      <div class="cilo-card" id="cilo-d">
+        <div class="cilo-header" style="background: var(--cilo-d);">
+          <div class="cilo-letter">D</div>
+          <h3>Executing and Implementing</h3>
+        </div>
+        <div class="cilo-body">
+          <div class="lo-statement" style="border-left-color: var(--cilo-d);">
+            The starting CMGT Professional is able to construct appropriate solutions, using relevant methodologies. They can execute and modify workflows to meet new needs, can repurpose engines, tools, and processes; and can use industry-standard workflows at a professional level.
+          </div>
+
+          <div class="card" style="border-left: 4px solid var(--cilo-d); background: #FFF8F0;">
+            <p style="margin: 0;"><strong>Important:</strong> This CILO merges what were previously two separate competencies - <em>Developing and Programming</em> (old B) and <em>Inquiring and Evaluating</em> (old D). It covers BOTH the technical construction of solutions AND the evaluation/iteration cycle. Your evidence should demonstrate both building and testing/evaluating.</p>
+          </div>
+
+          <div class="narrative-block">
+            <h4>Why this matters</h4>
+            <p>Being able to construct an innovative product means exploring the solution space: realising, developing and testing solutions that address an identified problem. Building the right solutions requires a mastery of skills and the ability to adapt and synthesise these skills. Production and implementation are the core skills needed to bring a solution to reality.</p>
+          </div>
+
+          <div class="narrative-block">
+            <h4>What this looks like in your work</h4>
+            <p>Your technical work: code, systems, architectures, assets, testing, iteration. At SCM, this covers everything from building simulation environments, writing game logic, creating 3D assets, to testing and refining those solutions based on user feedback and performance data.</p>
+          </div>
+
+          <div class="collapsible">
+            <button class="collapsible-toggle" onclick="toggleCollapsible(this)">
+              <span class="chevron">&#9654;</span> Level Descriptions (1, 2, 3)
+            </button>
+            <div class="collapsible-content">
+              <div class="level-block">
+                <h5><span class="level-badge level-1-bg">Level 1</span> Foundation</h5>
+                <p class="desc">Applies known methods under supervision. Observes, imitates, and reproduces taught methods and applies domain-relevant skills based on instruction.</p>
+                <p class="desc"><strong>Nature of task:</strong> Complicated, structured, applies known methods in line with defined standards (e.g. observing and imitating behaviour, reproducing taught methods). <strong>Context:</strong> Defined, bounded, discrete (manipulating tools or methods on a surface level, using a limited set of tools bounded by a trainer or coach). <strong>Independence:</strong> Under supervision (working under a trainer or coach towards a pre-defined goal using a provided set of tools or methods).</p>
+                <div class="behaviours">
+                  <strong>Observable behaviours:</strong>
+                  <ul>
+                    <li>Demonstrates understanding of relevant technological solutions</li>
+                    <li>Can conduct simple evaluations under guidance</li>
+                    <li>Acquires knowledge of user experience methods and techniques</li>
+                    <li>Is aware of new technological trends and can instantiate them under guidance</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="level-block">
+                <h5><span class="level-badge level-2-bg">Level 2</span> Advanced</h5>
+                <p class="desc">Applies known methods to different, complex contexts. Performs tasks with few errors without requiring original instruction. Combines multiple skills.</p>
+                <p class="desc"><strong>Nature of task:</strong> Complex, structured, applies known methods to different contexts (e.g. performing tasks with few errors without requiring original source or instruction). <strong>Context:</strong> Definable, complex, real-world/workplace with supervision (performing a skill in specific circumstances to solve specific problems, or combining multiple skills to perform a series of actions). <strong>Independence:</strong> Limited but existing supervision (using a set of skills or combining skills following a suitable workflow under guidance).</p>
+                <div class="behaviours">
+                  <strong>Observable behaviours:</strong>
+                  <ul>
+                    <li>Can construct technical solutions informed by relevant knowledge and theories</li>
+                    <li>Can apply appropriate evaluation methods to identify improvements</li>
+                    <li>Can analyse the user experience, taking UX practices into account, to improve the solution</li>
+                    <li>Experiments with new technological trends and models a realisable solution</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="level-block">
+                <h5><span class="level-badge level-3-bg">Level 3</span> Professional</h5>
+                <p class="desc">Executes and modifies workflows for new needs. Repurposes engines and tools. Works independently with accountability at the level of an external consultant.</p>
+                <p class="desc"><strong>Nature of task:</strong> Complex, unstructured, improves methods and synthesises standards (e.g. modifying workflows to meet new needs, developing a new tool or mechanic to solve an underlying problem). <strong>Context:</strong> Unknown, complex, multidisciplinary and interdisciplinary in the workplace (repurposing skills to work with code, engines or workflows that are unknown, or working with a tool in a context it was not originally intended to improve a solution). <strong>Independence:</strong> Works independently with accountability (performing skills at the level of an external consultant for a client).</p>
+                <div class="behaviours">
+                  <strong>Observable behaviours:</strong>
+                  <ul>
+                    <li>Synthesises relevant technological knowledge and theories to create complex technological solutions</li>
+                    <li>Iterates with appropriate evaluation methods to extrapolate improvements for the end user</li>
+                    <li>Elaborates and adapts UX practices and theories to justify and motivate improvements to solutions</li>
+                    <li>Reframes technological trends and instantiates into realisable solutions</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="collapsible">
+            <button class="collapsible-toggle" onclick="toggleCollapsible(this)" style="border-left: 3px solid var(--cilo-d);">
+              <span class="chevron">&#9654;</span> Evidence to Collect - Production (Detailed)
+            </button>
+            <div class="collapsible-content">
+              <p><strong>This is typically the largest evidence category.</strong> It covers both production and evaluation.</p>
+              <h4 style="color: var(--cilo-d); margin-top: 0.5rem;">Production Evidence</h4>
+              <div class="evidence-grid">
+                <div class="evidence-item" style="border-left-color: var(--cilo-d);">Assets list and production documentation</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-d);">Iterations in the design/development process</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-d);">2D visuals (sprites, spritesheets, tilesheets, animation, UI, effects, use of asset libraries)</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-d);">3D models (references, iteration, wireframe, UV, textures, skinning, animation, LOD, in-game rendering, use of asset libraries)</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-d);">Audio (recordings, effect sounds, music, interactive sound design, in-game mix, use of sound libraries)</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-d);">Animations (planning, recording, skinning, state machines, in-game footage)</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-d);">Game mechanics (design, implementation, in-game footage)</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-d);">GIFs/Videos (e.g. game mechanics, environment, gameplay, animations, menus, particle systems, effects, final game, trailer)</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-d);">Visual representation (screenshots/concepts) of game mechanics</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-d);">Interaction diagrams (flowcharts, use cases)</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-d);">Project files and lighting results (light design, lightmaps, render pipeline choices)</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-d);">Shaders / Shader Graph / Materials (code, graph, result)</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-d);">Code (design choices, visual scripts, snippets, screenshots, testing, API use, state machines, unit tests)</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-d);">Version control (GitHub history graph, merge conflicts, branches)</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-d);">Profiling and debugging solutions</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-d);">Used workflow (reasoning behind workflow choices, workflow document)</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-d);">Use of tools (Unity, Unreal, Substance Painter, Adobe Premiere, VSCode)</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-d);">Procedural generation (network, code, in-game use)</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-d);">Game design documents, creative writing (scripts, dialogue, character sheets, narrative design document)</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-d);">Interactive menus</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-d);">Optimisations (performance measurements, poly count, wireframes, hardware performance analysis, analysis of bottlenecks, profiler use)</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-d);">Technical design documents (flow charts, UML diagrams, interaction diagrams)</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-d);">Composition (in-game camera choices and results)</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-d);">Post effects (reasoning for choices, settings, results)</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-d);">(Game) analytics (plan, implementation, result, analysis)</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-d);">Hardware use (Arduino, custom PCBs)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="collapsible">
+            <button class="collapsible-toggle" onclick="toggleCollapsible(this)" style="border-left: 3px solid var(--cilo-d);">
+              <span class="chevron">&#9654;</span> Evidence to Collect - Evaluation (Detailed)
+            </button>
+            <div class="collapsible-content">
+              <h4 style="color: var(--cilo-d); margin-top: 0;">Evaluation Evidence</h4>
+              <div class="evidence-grid">
+                <div class="evidence-item" style="border-left-color: var(--cilo-d);">Evaluation process (test plans, research logs, transcripts, testing session evidence, analysis of findings, plans for future iterations based on analysis)</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-d);">Evidence of evaluative research done (focus group, interview, fly-on-the-wall)</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-d);">Evidence of personal role in evaluative research</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-d);">Summaries, analyses, conclusions from evaluative research</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-d);">Videos of testing sessions</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-d);">Usability testing documentation</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-d);">Verification of compliance with requirements</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-d);">Evidence of user feedback and how it was used</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pro-tip">
+            <strong>Pro tip:</strong> The strongest evidence shows a clear chain: you built something, tested it, found something, changed your work because of it, and then verified the improvement. This cycle of build-test-iterate is at the heart of CILO D. Include before-and-after versions whenever possible.
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== CILO E ===== -->
+      <div class="cilo-card" id="cilo-e">
+        <div class="cilo-header" style="background: var(--cilo-e);">
+          <div class="cilo-letter">E</div>
+          <h3>Futures Innovating</h3>
+        </div>
+        <div class="cilo-body">
+          <div class="lo-statement" style="border-left-color: var(--cilo-e);">
+            The starting CMGT professional can deliver solutions to the appropriate channels that account for wider social ramifications, the needs of the client the requirements from research, and can communicate these to stakeholders and end-users. They create and deploy meaningful products that address a defined problem for a client or stakeholder and communicates the value of that solution to relevant parties.
+          </div>
+
+          <div class="narrative-block">
+            <h4>Why this matters</h4>
+            <p>All problem-solving ends with delivering a solution that meets the requirements of the design brief, the client and the wider social expectations. An appropriate response to a design challenge is one that adds value to stakeholders, can be effectively communicated and deployed in suitable channels, meaningfully addresses contextual factors of the design challenge and creates new meaning or structure.</p>
+          </div>
+
+          <div class="narrative-block">
+            <h4>What this looks like in your work</h4>
+            <p>Delivering finished products, presenting to clients or stakeholders, deploying solutions through appropriate channels. At SCM, think about simulation deliveries to the Navy, demonstrations to commanders, handover documentation, and how you communicated the value of your work to non-technical stakeholders.</p>
+          </div>
+
+          <div class="collapsible">
+            <button class="collapsible-toggle" onclick="toggleCollapsible(this)">
+              <span class="chevron">&#9654;</span> Level Descriptions (1, 2, 3)
+            </button>
+            <div class="collapsible-content">
+              <div class="level-block">
+                <h5><span class="level-badge level-1-bg">Level 1</span> Foundation</h5>
+                <p class="desc">Works on structured tasks under supervision. Creates prototypes from pre-defined design challenges with limited applicability.</p>
+                <p class="desc"><strong>Nature of task:</strong> Complicated, structured, applies known methods in line with defined standards (e.g. constructing prototypes under instruction, from pre-defined design challenges with limited applicability). <strong>Context:</strong> Defined, bounded, discrete (building prototypes for pre-defined cases without actual clients, or with the coach or supervisor acting as a client). <strong>Independence:</strong> Under supervision (creating working prototypes under a trainer or coach towards a limited goal using a provided set of tools or methods).</p>
+                <div class="behaviours">
+                  <strong>Observable behaviours:</strong>
+                  <ul>
+                    <li>Can identify appropriate channels relevant to their solution</li>
+                    <li>Identifies own and others' assumptions under guidance to address a simple, structured problem</li>
+                    <li>Describes and presents a product or concept in a structured context</li>
+                    <li>Can choose appropriate technical solutions to complex problems, constructs these solutions and can alter and differentiate these using identified improvements</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="level-block">
+                <h5><span class="level-badge level-2-bg">Level 2</span> Advanced</h5>
+                <p class="desc">Delivers prototypes or products for real clients in complex contexts. Takes into account wider social contexts with limited supervision.</p>
+                <p class="desc"><strong>Nature of task:</strong> Complex, structured, applies known methods to different contexts (e.g. delivering a prototype or product for a real client, or addressing a design brief in a context different from previously learnt or experienced). <strong>Context:</strong> Definable, complex, real-world/workplace with supervision (designing and delivering solutions for real clients under guidance, or for a complex design challenge, while taking into account wider social contexts). <strong>Independence:</strong> Limited but existing supervision (creating a solution for a self-chosen case or with a self-chosen team under guidance from a coach).</p>
+                <div class="behaviours">
+                  <strong>Observable behaviours:</strong>
+                  <ul>
+                    <li>Can compare and choose appropriate channels and business models for their solution</li>
+                    <li>Compares, experiments with, and selects appropriate technical solutions to construct an innovative product, informed by relevant knowledge and theories that address the design challenge</li>
+                    <li>Discusses and justifies the added value of a chosen concept or solution in a complex context utilising appropriate means of communication</li>
+                    <li>Can construct and iterate technical solutions informed by relevant concepts and the needs of users</li>
+                    <li>Can choose appropriate technical solutions to complex problems, constructs these solutions and can alter and differentiate these using identified improvements</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="level-block">
+                <h5><span class="level-badge level-3-bg">Level 3</span> Professional</h5>
+                <p class="desc">Creates and deploys meaningful products that address a defined problem for a client or stakeholder and communicates the value of that solution.</p>
+                <p class="desc"><strong>Nature of task:</strong> Complex, unstructured, improves methods and synthesises standards (e.g. creating a product that can be deployed in relevant industry-standard channels, or creating a product that synthesises multiple different workflows and tools to create an original solution). <strong>Context:</strong> Unknown, complex, multidisciplinary and interdisciplinary in the workplace (working with clients, end-users and researchers to deliver a well-considered, working solution to a chosen problem or a novel problem that takes into account relevant social contexts). <strong>Independence:</strong> Works independently with accountability (working with multiple stakeholders, managing expectations to deliver a solution of value to all stakeholders).</p>
+                <div class="behaviours">
+                  <strong>Observable behaviours:</strong>
+                  <ul>
+                    <li>Can verify the value for and deploy their technological solutions to appropriate channels</li>
+                    <li>Generates technical solutions using relevant knowledge and theories of digital technologies</li>
+                    <li>Exhibits and defends the chosen functionality of a solution in multiple contexts in a clear, convincing and inspiring manner</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="collapsible">
+            <button class="collapsible-toggle" onclick="toggleCollapsible(this)" style="border-left: 3px solid var(--cilo-e);">
+              <span class="chevron">&#9654;</span> Evidence to Collect (Detailed)
+            </button>
+            <div class="collapsible-content">
+              <div class="evidence-grid">
+                <div class="evidence-item" style="border-left-color: var(--cilo-e);">Demonstration presentations:
+                  <div class="evidence-sub">Appropriate and professional demonstration style</div>
+                  <div class="evidence-sub">Appropriate and professional appearance</div>
+                  <div class="evidence-sub">Clear insight into the concept</div>
+                  <div class="evidence-sub">Completed prototype of the product</div>
+                  <div class="evidence-sub">Unique selling points that allow the product to meet its objective and satisfy the needs of the target audience</div>
+                </div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-e);">Evidence of client relationship management:
+                  <div class="evidence-sub">Communication surrounding the design brief</div>
+                  <div class="evidence-sub">Demo with client/stakeholder</div>
+                  <div class="evidence-sub">Handoff to client/stakeholder</div>
+                  <div class="evidence-sub">Client communications including conclusions</div>
+                </div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-e);">Implementation plan</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-e);">Final product as executable or build</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-e);">Video or trailer of final product demonstrating full functionality of the solution</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-e);">Marketing materials for the solution</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-e);">Description of unique selling points and how they address target audience needs</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pro-tip">
+            <strong>Pro tip:</strong> Focus on the delivery and communication aspect. It is not enough to build something great - you need to show you can present it professionally and deploy it through appropriate channels. Your experience presenting to Navy leadership is strong evidence here.
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== CILO F ===== -->
+      <div class="cilo-card" id="cilo-f">
+        <div class="cilo-header" style="background: var(--cilo-f);">
+          <div class="cilo-letter">F</div>
+          <h3>Self-Fashioning</h3>
+        </div>
+        <div class="cilo-body">
+          <div class="lo-statement" style="border-left-color: var(--cilo-f);">
+            The starting CMGT professional builds connections, manages their own development, formulates learning goals, takes responsibility for their own learning process, and how they relate to the world. They display commitment to ethical practice, internalises norms and values that resolve complex conflicts, and shows self-reflection and self-reliance.
+          </div>
+
+          <div class="narrative-block">
+            <h4>Why this matters</h4>
+            <p>A rapidly changing world puts a unique set of requirements and challenges on individuals and communities. More than simple adaptability, the future self must be able to navigate through and flourish in a volatile and uncertain world. Self-fashioning is the task of learning who one is, who one wants to become, and how to behave as a professional in a changing world.</p>
+          </div>
+
+          <div class="narrative-block">
+            <h4>What this looks like in your work</h4>
+            <p>Your professional development - courses taken, conferences attended, mentoring given or received, career planning, networking. How do you actively invest in your own growth? At SCM, consider your military training trajectory, certifications, how you have taken ownership of learning new technologies or skills beyond what was required.</p>
+          </div>
+
+          <div class="collapsible">
+            <button class="collapsible-toggle" onclick="toggleCollapsible(this)">
+              <span class="chevron">&#9654;</span> Level Descriptions (1, 2, 3)
+            </button>
+            <div class="collapsible-content">
+              <div class="level-block">
+                <h5><span class="level-badge level-1-bg">Level 1</span> Foundation</h5>
+                <p class="desc">Practices self-reflection under guidance. Participates in learning activities, shows sensitivity to diversity, equity, and inclusion.</p>
+                <p class="desc"><strong>Nature of task:</strong> Complicated, structured, applies known methods in line with defined standards (e.g. participation in class, listening to others with respect, showing sensitivity to questions of diversity, equity and inclusion). <strong>Context:</strong> Defined, bounded, discrete (showing willingness to participate in in-class activities or scheduled learning exercises). <strong>Independence:</strong> Under supervision (practicing self-reflection under a trainer or coach).</p>
+                <div class="behaviours">
+                  <strong>Observable behaviours:</strong>
+                  <ul>
+                    <li>Is able to name their own strengths, can formulate simple learning goals and takes action to fulfil learning goals through an iterative process</li>
+                    <li>Starts with building their own network, identifying and meeting relevant people</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="level-block">
+                <h5><span class="level-badge level-2-bg">Level 2</span> Advanced</h5>
+                <p class="desc">Engages with own learning, acknowledges learning gaps and initiates actions to close them. Takes pro-active responsibility for own behaviour.</p>
+                <p class="desc"><strong>Nature of task:</strong> Complex, structured, applies known methods to different contexts (e.g. engaging with other students and with one's own learning, acknowledging one's learning gaps and initiating actions to close them). <strong>Context:</strong> Definable, complex, real-world/workplace with supervision (being sensitive to the individual and cultural difference of a context, or working in a context where different values can be shared and used to solve challenges under guidance). <strong>Independence:</strong> Limited but existing supervision (taking pro-active responsibility for one's own behaviour, or reflecting on own behaviour and practices without direction).</p>
+                <div class="behaviours">
+                  <strong>Observable behaviours:</strong>
+                  <ul>
+                    <li>Knows their own strengths and weaknesses, can formulate complex learning goals, reflects on and takes responsibility for managing their own learning process</li>
+                    <li>Builds their own network, brings people in contact with each other and stimulates information exchange</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="level-block">
+                <h5><span class="level-badge level-3-bg">Level 3</span> Professional</h5>
+                <p class="desc">Displays commitment to ethical practice. Internalises norms and values that resolve complex conflicts. Shows self-reliance and resilience.</p>
+                <p class="desc"><strong>Nature of task:</strong> Complex, unstructured, improves methods and synthesises standards (e.g. displaying commitment to ethical practice on a daily basis, or revising judgements and behaviours in light of new evidence). <strong>Context:</strong> Unknown, complex, multidisciplinary and interdisciplinary in the workplace (internalising norms and values that resolve conflicts in complex professional environments, cooperating in multidisciplinary professional contexts). <strong>Independence:</strong> Works independently with accountability (showing self-reliance in working practice and showing professional commitment to ethical issues, or being resilient in the face of varying personal, social and emotional circumstances).</p>
+                <div class="behaviours">
+                  <strong>Observable behaviours:</strong>
+                  <ul>
+                    <li>Manages their own strengths and weaknesses, is capable of independently formulating complex learning goals, meaningfully synthesising relevant experiences to direct their own learning process</li>
+                    <li>Has their own network and brings people in contact with each other, stimulates information exchange, and addresses their network for specific knowledge or information</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="collapsible">
+            <button class="collapsible-toggle" onclick="toggleCollapsible(this)" style="border-left: 3px solid var(--cilo-f);">
+              <span class="chevron">&#9654;</span> Evidence to Collect (Detailed)
+            </button>
+            <div class="collapsible-content">
+              <div class="evidence-grid">
+                <div class="evidence-item" style="border-left-color: var(--cilo-f);">Critical reflection (self-assessment tools, model-based reflection, future self-visioning, learning portfolios, goal setting, pathway mapping, digital storytelling)</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-f);">Personal and professional growth documentation</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-f);">Personal learning goals, SMART goals</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-f);">Reflection on previous portfolios (integrate learning, showcase identity)</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-f);">Reflective journals (ongoing self-awareness, identity changes)</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-f);">Reflective essays and reports (structured critical reflection for assessment)</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-f);">Learning communities:
+                  <div class="evidence-sub">Reflection on feedback from teammates, peers, and relevant stakeholders (e.g. peer/tutor dialogue, embodied reflection, fieldwork debrief)</div>
+                  <div class="evidence-sub">Reflection on shared sense making</div>
+                  <div class="evidence-sub">Influence on team dynamic</div>
+                </div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-f);">Planning:
+                  <div class="evidence-sub">Use of a planning system (digital or paper) - keep all tasks in one place</div>
+                  <div class="evidence-sub">Clear, achievable, timed goals - make goals specific and timed</div>
+                  <div class="evidence-sub">Prioritisation approach (A/B/C: urgent, important, optional)</div>
+                  <div class="evidence-sub">Checklists - track deadlines and progress visually</div>
+                  <div class="evidence-sub">Weekly progress review - reflect and adjust strategy</div>
+                  <div class="evidence-sub">Plan weekly, adjust daily - map out deadlines weekly and refine each day</div>
+                  <div class="evidence-sub">Balanced routine including study, work, rest, and social time</div>
+                  <div class="evidence-sub">Peak productivity time identification (daily/weekly/yearly)</div>
+                  <div class="evidence-sub">Visual mapping</div>
+                </div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-f);">Career development:
+                  <div class="evidence-sub">Analysis of your own qualities</div>
+                  <div class="evidence-sub">Analysis of job vacancies and requirements</div>
+                  <div class="evidence-sub">Showcase portfolio iteration</div>
+                  <div class="evidence-sub">Internship/job preparation evidence (vacancy selection, resume, cover letter)</div>
+                  <div class="evidence-sub">Evidence of networking activities (LinkedIn, industry events, contact with experts)</div>
+                </div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-f);">Training certificates and course completions</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-f);">Conference notes and takeaway reflections</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-f);">Professional development plans</div>
+                <div class="evidence-item" style="border-left-color: var(--cilo-f);">Mentoring documentation (given or received)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pro-tip">
+            <strong>Pro tip:</strong> This CILO is about agency. Show that YOU drive your development, not just that your employer sends you to training. Reflect on how your career in the Navy has shaped your professional identity and where you see yourself growing.
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== 5. BUILDING YOUR PORTFOLIO ==================== -->
+    <section id="portfolio-steps">
+      <h2>5. Building Your Portfolio: Step by Step</h2>
+      <p>Building a validation portfolio is a structured process. Follow these phases to work efficiently and avoid common mistakes.</p>
+
+      <div class="phases-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+        <div class="phase-card" style="border-top: 4px solid var(--hanze-orange); text-align: left;">
+          <div class="phase-num">1</div>
+          <h4>Inventory (weeks 1-2)</h4>
+          <p style="text-align: left;">Map your experience against the six CILOs.</p>
+          <ul style="text-align: left; font-size: 0.85rem; margin-top: 0.5rem;">
+            <li>List all significant projects from the past 3-5 years</li>
+            <li>For each project, note which CILOs it could demonstrate</li>
+            <li>Identify gaps - CILOs where you have less obvious evidence</li>
+            <li>Prioritise: which work products are strongest?</li>
+            <li>Consider security clearance: which work products can be shared?</li>
+          </ul>
+        </div>
+        <div class="phase-card" style="border-top: 4px solid var(--hanze-orange); text-align: left;">
+          <div class="phase-num">2</div>
+          <h4>Collection (weeks 3-5)</h4>
+          <p style="text-align: left;">Gather your work products and supporting materials.</p>
+          <ul style="text-align: left; font-size: 0.85rem; margin-top: 0.5rem;">
+            <li>Retrieve files, documents, code repositories, design files</li>
+            <li>Contact former colleagues for testimonials if needed</li>
+            <li>Request employer verification for sensitive or classified work</li>
+            <li>Photograph physical outputs (presentations, installations, hardware)</li>
+            <li>Organise materials per CILO in a clear folder structure</li>
+          </ul>
+        </div>
+        <div class="phase-card" style="border-top: 4px solid var(--hanze-orange); text-align: left;">
+          <div class="phase-num">3</div>
+          <h4>Reflection (weeks 5-8)</h4>
+          <p style="text-align: left;">Write STARRT reflections for each CILO.</p>
+          <ul style="text-align: left; font-size: 0.85rem; margin-top: 0.5rem;">
+            <li>Write one STARRT reflection per CILO (minimum)</li>
+            <li>Ensure each reflection explicitly references the learning outcome criteria</li>
+            <li>Have a peer or mentor review your reflections</li>
+            <li>Iterate: your first draft will not be your final version</li>
+          </ul>
+        </div>
+        <div class="phase-card" style="border-top: 4px solid var(--hanze-orange); text-align: left;">
+          <div class="phase-num">4</div>
+          <h4>Integration (weeks 8-10)</h4>
+          <p style="text-align: left;">Assemble everything into a coherent portfolio.</p>
+          <ul style="text-align: left; font-size: 0.85rem; margin-top: 0.5rem;">
+            <li>Check coverage: does every criterion have evidence?</li>
+            <li>Cross-reference: are work products linked to the right reflections?</li>
+            <li>Quality check: consistent formatting, clear annotations, accessible files</li>
+            <li>Peer review: ask someone unfamiliar with your work to read through it</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. STARRT ==================== -->
+    <section id="starrt">
+      <h2>6. The STARRT Method</h2>
+      <p>STARRT is your framework for reflective writing. Each reflection should address the following six elements:</p>
+
+      <div class="starrt-grid">
+        <div class="starrt-card">
+          <div class="starrt-letter">S</div>
+          <h4>Situation</h4>
+          <p>What was the context? Describe the project, organisation, and challenge.</p>
+        </div>
+        <div class="starrt-card">
+          <div class="starrt-letter">T</div>
+          <h4>Task</h4>
+          <p>What was your specific role and responsibility?</p>
+        </div>
+        <div class="starrt-card">
+          <div class="starrt-letter">A</div>
+          <h4>Action</h4>
+          <p>What did you DO? Be specific about your contributions, decisions, and methods.</p>
+        </div>
+        <div class="starrt-card">
+          <div class="starrt-letter">R</div>
+          <h4>Result</h4>
+          <p>What was the outcome? Include measurable results where possible.</p>
+        </div>
+        <div class="starrt-card">
+          <div class="starrt-letter" style="background: var(--hanze-orange);">R</div>
+          <h4>Reflection</h4>
+          <p>What did you learn? What would you do differently? What surprised you?</p>
+        </div>
+        <div class="starrt-card">
+          <div class="starrt-letter" style="background: var(--hanze-orange);">T</div>
+          <h4>Transfer</h4>
+          <p>How does this apply to future situations? How is this knowledge transferable?</p>
+        </div>
+      </div>
+
+      <h3>Writing tips for STARRT reflections</h3>
+      <ul>
+        <li><strong>Be specific, not generic.</strong> "I learned a lot" tells the assessor nothing. "I learned that our initial Scrum sprint length of 3 weeks was too long for the iteration speed we needed, so I advocated for 1-week sprints" tells them everything.</li>
+        <li><strong>Use first person.</strong> This is about YOUR contribution, YOUR learning.</li>
+        <li><strong>Reference the CILO criteria explicitly.</strong> "This relates to CILO D because I constructed a technical solution and then iterated on it based on evaluation."</li>
+        <li><strong>Include honest limitations.</strong> What went wrong? What would you improve? Assessors value self-awareness.</li>
+        <li><strong>The Transfer element is critical.</strong> Show that you can apply what you learned in one context to another. This separates good evidence from great evidence.</li>
+      </ul>
+    </section>
+
+    <!-- ==================== 7. PORTFOLIO STRUCTURE ==================== -->
+    <section id="portfolio-structure">
+      <h2>7. Portfolio Structure per CILO</h2>
+      <p>For each CILO you are validating, structure your portfolio section as follows. Consistency across CILOs makes it easier for assessors to evaluate your work.</p>
+
+      <h3>Recommended structure per CILO section</h3>
+      <ol>
+        <li><strong>Cover page</strong> - CILO name (A-F), your name, target level (1 or 2)</li>
+        <li><strong>Evidence overview table</strong> - lists all work products with date, context, and which criterion each addresses</li>
+        <li><strong>Work products (annotated)</strong> - the actual evidence, each with a brief annotation explaining what it shows and why it matters</li>
+        <li><strong>STARRT reflection</strong> - your narrative connecting experience to criteria</li>
+        <li><strong>Employer verification</strong> - signed statement or letter confirming your role (if applicable)</li>
+      </ol>
+
+      <h3>Evidence overview table template</h3>
+      <table class="mapping-table">
+        <thead>
+          <tr><th>Work Product</th><th>Date</th><th>Context</th><th>Criterion Addressed</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>[Name of document/file]</td><td>[MM-YYYY]</td><td>[Project/organisation]</td><td>[Specific criterion]</td></tr>
+          <tr><td><em>Example: Scrum retrospective report</em></td><td><em>03-2025</em></td><td><em>Bridge simulation project, SCM</em></td><td><em>CILO A - team process</em></td></tr>
+        </tbody>
+      </table>
+
+      <h3>Annotation tips</h3>
+      <ul>
+        <li>Every work product needs a brief annotation (2-3 sentences) explaining what it is and what it demonstrates</li>
+        <li>Do not assume the assessor knows your workplace context - explain abbreviations and background</li>
+        <li>Highlight the specific parts of a large document that are relevant (do not submit 50-page reports without guidance)</li>
+        <li>If work is classified or confidential, work with your employer to create redacted or anonymised versions</li>
+        <li>One work product can serve as evidence for multiple CILOs - cross-reference where appropriate</li>
+      </ul>
+    </section>
+
+    <!-- ==================== 8. LEVELS ==================== -->
+    <section id="levels">
+      <h2>8. Level 1 vs Level 2: What is the Difference?</h2>
+      <p>Each CILO can be validated at Level 1 or Level 2. Understanding the difference is critical for setting realistic targets and collecting appropriate evidence.</p>
+
+      <div class="is-isnot">
+        <div class="is-col" style="border-top-color: #5C6BC0;">
+          <h4 style="color: #5C6BC0;">Level 1: Foundation</h4>
+          <p>Demonstrate understanding and competent application within structured, defined contexts. Execute tasks correctly within a given framework, under supervision.</p>
+          <ul>
+            <li>Apply established methods and techniques correctly</li>
+            <li>Work within given parameters and guidelines</li>
+            <li>Produce work that meets quality standards</li>
+            <li>Explain choices with reference to theory or method</li>
+          </ul>
+          <p><strong>Nature of tasks:</strong> complicated but structured, with known methods</p>
+          <p><strong>Nature of context:</strong> defined, bounded, discrete</p>
+        </div>
+        <div class="isnot-col" style="border-top-color: #7B1FA2;">
+          <h4 style="color: #7B1FA2;">Level 2: Advanced</h4>
+          <p>Demonstrate analysis, comparison, iteration, and professional judgment in complex, real-world contexts. Adapt methods to new situations with limited supervision.</p>
+          <ul>
+            <li>Analyse complex situations and identify appropriate approaches</li>
+            <li>Compare alternatives and justify your chosen direction</li>
+            <li>Iterate based on evaluation and improve independently</li>
+            <li>Critically reflect on outcomes and propose improvements</li>
+          </ul>
+          <p><strong>Nature of tasks:</strong> complex, applying known methods to different contexts</p>
+          <p><strong>Nature of context:</strong> definable, complex, real-world with limited supervision</p>
+        </div>
+      </div>
+
+      <h3>Bloom's Taxonomy Alignment</h3>
+      <div class="bloom-pyramid">
+        <div class="bloom-level" style="background: #283593; width: 40%;">Creating (Level 3)</div>
+        <div class="bloom-level" style="background: #5C35A5; width: 50%;">Evaluating (Level 2)</div>
+        <div class="bloom-level" style="background: #7B1FA2; width: 60%;">Analysing (Level 2)</div>
+        <div class="bloom-level" style="background: #8E24AA; width: 70%;">Applying (Level 1-2)</div>
+        <div class="bloom-level" style="background: #5C6BC0; width: 80%;">Understanding (Level 1)</div>
+        <div class="bloom-level" style="background: #7986CB; width: 90%;">Remembering (Level 1)</div>
+      </div>
+
+      <h3>Concrete examples per CILO</h3>
+      <div class="comparison-grid">
+        <div class="cg-header">CILO</div>
+        <div class="cg-header">Level 1 Example</div>
+        <div class="cg-header">Level 2 Example</div>
+
+        <div class="cg-cilo" style="color: var(--cilo-a);">A</div>
+        <div class="cg-cell">Participated in sprint planning and followed team processes in a structured project</div>
+        <div class="cg-cell">Led sprint retrospectives, resolved team conflicts, and adapted Agile methods to a new client context</div>
+
+        <div class="cg-cilo" style="color: var(--cilo-b);">B</div>
+        <div class="cg-cell">Conducted user research following a given protocol</div>
+        <div class="cg-cell">Designed a research approach, compared methods, justified choices based on project constraints</div>
+
+        <div class="cg-cilo" style="color: var(--cilo-c);">C</div>
+        <div class="cg-cell">Created prototypes using taught tools and techniques</div>
+        <div class="cg-cell">Experimented with new tools, compared multiple concept directions, and justified selection</div>
+
+        <div class="cg-cilo" style="color: var(--cilo-d);">D</div>
+        <div class="cg-cell">Built a feature using recommended tech stack and ran tests under guidance</div>
+        <div class="cg-cell">Evaluated multiple architectures, implemented one, tested with users, and refactored based on results</div>
+
+        <div class="cg-cilo" style="color: var(--cilo-e);">E</div>
+        <div class="cg-cell">Presented a prototype in a structured demo setting</div>
+        <div class="cg-cell">Delivered a product to a real client, justified its value, and managed stakeholder expectations</div>
+
+        <div class="cg-cilo" style="color: var(--cilo-f);">F</div>
+        <div class="cg-cell">Named own strengths and set simple learning goals with coach guidance</div>
+        <div class="cg-cell">Independently identified learning gaps, formulated complex goals, and built a professional network</div>
+      </div>
+
+      <div class="card" style="border-left: 4px solid var(--hanze-orange); margin-top: 1.5rem;">
+        <h4 style="margin-top: 0; color: var(--hanze-orange);">Strategic advice</h4>
+        <p style="margin-bottom: 0;">Better to validate solidly at Level 1 than to overreach at Level 2 and fail. If you are unsure about your level, discuss this with your coach during Phase 1. You can aim for Level 1 on some CILOs and Level 2 on others - it does not have to be uniform.</p>
+      </div>
+    </section>
+
+    <!-- ==================== 9. SCORING ==================== -->
+    <section id="scoring">
+      <h2>9. The Scoring System</h2>
+      <p>Your portfolio and demonstration are scored on a 0-4 scale per criterion. Understanding this scale helps you calibrate your evidence quality.</p>
+
+      <div class="score-scale">
+        <div class="score-bar">
+          <div class="score-num" style="background: var(--score-0);">0</div>
+          <div class="score-label" style="background: var(--score-0);">Absent</div>
+          <div class="score-desc">No evidence provided, or evidence is irrelevant to the criterion</div>
+        </div>
+        <div class="score-bar">
+          <div class="score-num" style="background: var(--score-1);">1</div>
+          <div class="score-label" style="background: var(--score-1);">Insufficient</div>
+          <div class="score-desc">Some evidence but incomplete, unclear, or not at the required level</div>
+        </div>
+        <div class="score-bar target">
+          <div class="score-num" style="background: var(--score-2);">2</div>
+          <div class="score-label" style="background: var(--score-2);">Sufficient</div>
+          <div class="score-desc">Clear evidence that meets the criterion <span class="score-target-badge">YOUR TARGET</span></div>
+        </div>
+        <div class="score-bar">
+          <div class="score-num" style="background: var(--score-3);">3</div>
+          <div class="score-label" style="background: var(--score-3);">Good</div>
+          <div class="score-desc">Strong evidence with clear reflection and explicit connection to criteria</div>
+        </div>
+        <div class="score-bar">
+          <div class="score-num" style="background: var(--score-4);">4</div>
+          <div class="score-label" style="background: var(--score-4);">Excellent</div>
+          <div class="score-desc">Exceptional evidence that goes beyond expectations, showing deep insight and mastery</div>
+        </div>
+      </div>
+
+      <h3>Minimum requirement</h3>
+      <p>You need a score of <strong>2 (Sufficient) on every criterion</strong> within a CILO to validate that CILO. There is <strong>no compensation</strong> between criteria - one score of 1 means you do not pass that CILO, even if other criteria score higher.</p>
+
+      <h3>What makes the difference?</h3>
+      <ul>
+        <li><strong>From 1 to 2:</strong> Completeness and clarity. Address every part of the criterion explicitly.</li>
+        <li><strong>From 2 to 3:</strong> Depth of reflection and explicit connection between evidence and criterion.</li>
+        <li><strong>From 3 to 4:</strong> Insight that surprises. Evidence of transfer to new contexts. Critical self-awareness.</li>
+      </ul>
+
+      <h3>Weighting</h3>
+      <div class="card">
+        <p><strong>Portfolio: approximately 70%</strong> of the final assessment</p>
+        <p><strong>Live demonstration and CGI: approximately 30%</strong></p>
+        <p style="margin-bottom: 0;">Your portfolio is the foundation. The demonstration and interview are your opportunity to strengthen it - but they cannot fully compensate for a weak portfolio.</p>
+      </div>
+
+      <h3>Resit policy</h3>
+      <p>If you score insufficient (1) on a maximum of 2 criteria, you can submit additional evidence for those specific criteria. More than 2 insufficient criteria means the CILO is not validated, and you would need to follow a gap education plan for that CILO.</p>
+    </section>
+
+    <!-- ==================== 10. VALIDATION DAY ==================== -->
+    <section id="validation-day">
+      <h2>10. Preparing for Validation Day</h2>
+      <p>Validation Day is when you present your portfolio, demonstrate your work live, and participate in a Criterion-referenced Interview (CGI). Preparation is key.</p>
+
+      <h3>What to expect</h3>
+      <p>Validation Day typically consists of three parts:</p>
+      <div class="phases-grid" style="grid-template-columns: repeat(3, 1fr);">
+        <div class="phase-card" style="border-top: 4px solid var(--hanze-blue);">
+          <div class="phase-num" style="background: var(--hanze-blue);">1</div>
+          <h4>Portfolio Review</h4>
+          <p>Assessors have read your portfolio and prepared questions. You do not present the full portfolio again.</p>
+        </div>
+        <div class="phase-card" style="border-top: 4px solid var(--hanze-blue);">
+          <div class="phase-num" style="background: var(--hanze-blue);">2</div>
+          <h4>Live Demo</h4>
+          <p>You show your best work in action (15-20 minutes).</p>
+        </div>
+        <div class="phase-card" style="border-top: 4px solid var(--hanze-blue);">
+          <div class="phase-num" style="background: var(--hanze-blue);">3</div>
+          <h4>CGI Interview</h4>
+          <p>Assessors ask targeted questions about your evidence and competencies (30-45 minutes).</p>
+        </div>
+      </div>
+
+      <h3>Preparing your demo</h3>
+      <ul>
+        <li>Choose work that best represents your strongest CILOs</li>
+        <li>Keep it to 15-20 minutes - be concise and focused</li>
+        <li>Explain your thinking process, not just the end result</li>
+        <li>Prepare for technical failures - have screenshots or recordings as backup</li>
+        <li>Practice with a colleague or friend to get the timing right</li>
+      </ul>
+
+      <h3>Preparing for the CGI</h3>
+      <p>The CGI is a structured interview where assessors ask questions directly related to the criteria and your evidence. They are looking for:</p>
+      <ul>
+        <li>Consistency between your portfolio claims and your verbal explanations</li>
+        <li>Depth of understanding beyond what is written</li>
+        <li>Your ability to transfer knowledge to new situations</li>
+        <li>Honest reflection on limitations and areas for growth</li>
+      </ul>
+
+      <h4>Preparation tips</h4>
+      <ul>
+        <li>Practice your STARRT stories out loud - speaking is different from writing</li>
+        <li>Expect "why" questions: why did you choose this approach? Why not the alternative?</li>
+        <li>Be ready to discuss failures and what you learned from them</li>
+        <li>Prepare examples of knowledge transfer: how did lessons from one project help in another?</li>
+      </ul>
+
+      <h3>Practical tips for the day</h3>
+      <div class="card">
+        <ul style="margin-bottom: 0;">
+          <li>Arrive early and set up your equipment</li>
+          <li>Bring your own laptop with demos pre-loaded</li>
+          <li>Have your portfolio accessible (digital and one printed copy)</li>
+          <li>Bring a glass of water - you will be talking a lot</li>
+          <li>Dress professionally but comfortably</li>
+          <li>Remember: you are here to show what you know, not to be tested on what you do not know</li>
+        </ul>
+      </div>
+
+      <h3>What happens after</h3>
+      <p>After Validation Day, you will receive your results within a few weeks. If you have validated all targeted CILOs, those are marked as completed in your study programme. For CILOs that were not fully validated, you and your coordinator will create a gap education plan outlining what additional study or evidence is needed.</p>
+    </section>
+
+    <!-- ==================== 11. PITFALLS ==================== -->
+    <section id="pitfalls">
+      <h2>11. Common Pitfalls</h2>
+      <p>These are the mistakes we see most often. Avoid them and you will be well ahead of the curve.</p>
+
+      <div class="card" style="border-left: 4px solid var(--score-0);">
+        <h4 style="margin-top: 0;">1. Quantity over quality</h4>
+        <p style="margin-bottom: 0;">Three strong, well-annotated work products beat ten mediocre ones. Assessors appreciate focus and curation. More is not better - better is better.</p>
+      </div>
+      <div class="card" style="border-left: 4px solid var(--score-0);">
+        <h4 style="margin-top: 0;">2. Not connecting evidence to specific criteria</h4>
+        <p style="margin-bottom: 0;">Every piece of evidence must be explicitly linked to a criterion. Do not leave it to the assessor to figure out the connection. Make it obvious.</p>
+      </div>
+      <div class="card" style="border-left: 4px solid var(--score-0);">
+        <h4 style="margin-top: 0;">3. Generic reflections</h4>
+        <p style="margin-bottom: 0;">"I learned a lot from this project" tells the assessor nothing. Be specific: what exactly did you learn? How did it change your practice? What would you do differently?</p>
+      </div>
+      <div class="card" style="border-left: 4px solid var(--score-0);">
+        <h4 style="margin-top: 0;">4. Forgetting to show iteration</h4>
+        <p style="margin-bottom: 0;">Especially at Level 2, assessors want to see that you improved your work based on evaluation. Include before-and-after versions. Show the feedback you received and how you responded.</p>
+      </div>
+      <div class="card" style="border-left: 4px solid var(--score-0);">
+        <h4 style="margin-top: 0;">5. Late employer verification</h4>
+        <p style="margin-bottom: 0;">Getting formal verification from your employer takes time - especially in large organisations like the Navy. Start this process in week 2-3, not week 9. Some work may be classified and require clearance.</p>
+      </div>
+      <div class="card" style="border-left: 4px solid var(--score-0);">
+        <h4 style="margin-top: 0;">6. Assuming work speaks for itself</h4>
+        <p style="margin-bottom: 0;">It does not. Always annotate. The assessor does not know your workplace, your team, your constraints, or your role. Context is everything. A brilliant solution means nothing if the assessor cannot see why it was brilliant.</p>
+      </div>
+      <div class="card" style="border-left: 4px solid var(--score-0);">
+        <h4 style="margin-top: 0;">7. Inconsistent formatting</h4>
+        <p style="margin-bottom: 0;">A professional portfolio looks professional. Use consistent headings, fonts, file naming, and structure across all CILO sections. First impressions matter.</p>
+      </div>
+      <div class="card" style="border-left: 4px solid var(--score-0);">
+        <h4 style="margin-top: 0;">8. Ignoring the transfer component</h4>
+        <p style="margin-bottom: 0;">Both in STARRT reflections and in the CGI, transfer is key. You need to show that what you learned in one context can be applied in another. This separates good evidence from great evidence.</p>
+      </div>
+      <div class="card" style="border-left: 4px solid var(--score-0);">
+        <h4 style="margin-top: 0;">9. Using the old CILO schema</h4>
+        <p style="margin-bottom: 0;">Make sure all your evidence labels and references use the current 6-CILO schema (A-F). If you reference old documents, include the mapping table from Section 3 for clarity.</p>
+      </div>
+    </section>
+
+    <!-- ==================== 12. CHECKLIST ==================== -->
+    <section id="checklist">
+      <h2>12. Checklist Before Submission</h2>
+      <p>Use this interactive checklist to verify your portfolio is complete before submission. Go through each item systematically. Your progress is tracked in memory during this session.</p>
+
+      <div class="checklist-group" id="checklist-per-cilo">
+        <h4>Per CILO</h4>
+        <label class="check-item"><input type="checkbox" onchange="updateChecklist(this)"><span>Cover page with CILO name (A-F), your name, and target level</span></label>
+        <label class="check-item"><input type="checkbox" onchange="updateChecklist(this)"><span>Evidence overview table completed</span></label>
+        <label class="check-item"><input type="checkbox" onchange="updateChecklist(this)"><span>All work products annotated (what it is, what it shows)</span></label>
+        <label class="check-item"><input type="checkbox" onchange="updateChecklist(this)"><span>STARRT reflection written and reviewed</span></label>
+        <label class="check-item"><input type="checkbox" onchange="updateChecklist(this)"><span>Employer verification obtained (where applicable)</span></label>
+        <label class="check-item"><input type="checkbox" onchange="updateChecklist(this)"><span>Every criterion is addressed by at least one piece of evidence</span></label>
+      </div>
+
+      <div class="checklist-group" id="checklist-cross">
+        <h4>Cross-check</h4>
+        <label class="check-item"><input type="checkbox" onchange="updateChecklist(this)"><span>All CILOs at target level have sufficient evidence (no gaps)</span></label>
+        <label class="check-item"><input type="checkbox" onchange="updateChecklist(this)"><span>Cross-references between CILOs are noted (one product can serve multiple CILOs)</span></label>
+        <label class="check-item"><input type="checkbox" onchange="updateChecklist(this)"><span>Level claims are realistic (discussed with coach)</span></label>
+        <label class="check-item"><input type="checkbox" onchange="updateChecklist(this)"><span>Reflections explicitly reference criteria (not just describe activities)</span></label>
+        <label class="check-item"><input type="checkbox" onchange="updateChecklist(this)"><span>All CILO references use the current schema (A-F, established May 2026)</span></label>
+      </div>
+
+      <div class="checklist-group" id="checklist-format">
+        <h4>Format and accessibility</h4>
+        <label class="check-item"><input type="checkbox" onchange="updateChecklist(this)"><span>Consistent layout across all sections</span></label>
+        <label class="check-item"><input type="checkbox" onchange="updateChecklist(this)"><span>All files are accessible and properly named</span></label>
+        <label class="check-item"><input type="checkbox" onchange="updateChecklist(this)"><span>Demos are functional and tested on assessment hardware</span></label>
+        <label class="check-item"><input type="checkbox" onchange="updateChecklist(this)"><span>No broken links or missing attachments</span></label>
+        <label class="check-item"><input type="checkbox" onchange="updateChecklist(this)"><span>Confidential material is properly redacted or cleared for use</span></label>
+      </div>
+
+      <div class="checklist-group" id="checklist-final">
+        <h4>Final check</h4>
+        <label class="check-item"><input type="checkbox" onchange="updateChecklist(this)"><span>Someone unfamiliar with your work has read through the portfolio</span></label>
+        <label class="check-item"><input type="checkbox" onchange="updateChecklist(this)"><span>You can explain every piece of evidence in your own words</span></label>
+        <label class="check-item"><input type="checkbox" onchange="updateChecklist(this)"><span>You have practised your demo and it fits within 15-20 minutes</span></label>
+        <label class="check-item"><input type="checkbox" onchange="updateChecklist(this)"><span>You feel confident that this portfolio represents your best work</span></label>
+      </div>
+
+      <div class="checklist-progress" id="checklist-progress">
+        <strong>Progress: <span id="checklist-count">0</span> / <span id="checklist-total">20</span> items completed</strong>
+        <div class="progress-bar-container">
+          <div class="progress-bar-fill" id="progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="card" style="border-left: 4px solid var(--score-3); margin-top: 1.5rem;">
+        <p style="margin: 0; font-size: 1.05rem;"><strong>Good luck with your validation portfolio.</strong></p>
+        <p style="margin: 0.5rem 0 0;">Remember: you have already done the work. This portfolio is your chance to show it.</p>
+        <p style="margin: 0.5rem 0 0;">Questions? Reach out to your validation coach or the CMGT programme coordinator.</p>
+      </div>
+    </section>
+
+  </div><!-- /content-area -->
+</div><!-- /main -->
+
+<!-- Back to top button -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</button>
+
+<script>
+// ===== Sidebar navigation highlight =====
+(function() {
+  var links = document.querySelectorAll('.sidebar nav a');
+  var sections = [];
+  links.forEach(function(a) {
+    var id = a.getAttribute('href');
+    if (id && id.startsWith('#')) {
+      var el = document.getElementById(id.substring(1));
+      if (el) sections.push({ el: el, link: a });
+    }
+  });
+
+  function updateActive() {
+    var scrollTop = window.scrollY + 120;
+    var current = null;
+    for (var i = sections.length - 1; i >= 0; i--) {
+      if (sections[i].el.offsetTop <= scrollTop) {
+        current = sections[i].link;
+        break;
+      }
+    }
+    links.forEach(function(l) { l.classList.remove('active'); });
+    if (current) current.classList.add('active');
+  }
+
+  window.addEventListener('scroll', updateActive);
+  updateActive();
+})();
+
+// ===== Back to top =====
+window.addEventListener('scroll', function() {
+  var btn = document.getElementById('backToTop');
+  if (window.scrollY > 600) {
+    btn.classList.add('visible');
+  } else {
+    btn.classList.remove('visible');
+  }
+});
+
+// ===== Collapsible sections =====
+function toggleCollapsible(btn) {
+  btn.classList.toggle('open');
+  var content = btn.nextElementSibling;
+  content.classList.toggle('open');
+}
+
+// ===== Mobile sidebar =====
+function toggleSidebar() {
+  var sidebar = document.getElementById('sidebar');
+  var overlay = document.querySelector('.sidebar-overlay');
+  sidebar.classList.toggle('open');
+  overlay.classList.toggle('visible');
+}
+
+// ===== Close sidebar on link click (mobile) =====
+document.querySelectorAll('.sidebar nav a').forEach(function(a) {
+  a.addEventListener('click', function() {
+    if (window.innerWidth <= 900) {
+      document.getElementById('sidebar').classList.remove('open');
+      document.querySelector('.sidebar-overlay').classList.remove('visible');
+    }
+  });
+});
+
+// ===== Checklist =====
+function updateChecklist(cb) {
+  var item = cb.closest('.check-item');
+  if (cb.checked) {
+    item.classList.add('checked');
+  } else {
+    item.classList.remove('checked');
+  }
+  var total = document.querySelectorAll('.check-item input[type="checkbox"]').length;
+  var checked = document.querySelectorAll('.check-item input[type="checkbox"]:checked').length;
+  document.getElementById('checklist-count').textContent = checked;
+  document.getElementById('checklist-total').textContent = total;
+  document.getElementById('progress-fill').style.width = (total > 0 ? (checked / total * 100) : 0) + '%';
+}
+
+// Initialize count
+(function() {
+  var total = document.querySelectorAll('.check-item input[type="checkbox"]').length;
+  document.getElementById('checklist-total').textContent = total;
+})();
+
+// ===== Search =====
+function handleSearch(query) {
+  // Remove previous highlights
+  document.querySelectorAll('.search-highlight').forEach(function(el) {
+    var parent = el.parentNode;
+    parent.replaceChild(document.createTextNode(el.textContent), el);
+    parent.normalize();
+  });
+
+  if (!query || query.length < 2) return;
+
+  var contentArea = document.querySelector('.content-area');
+  var walker = document.createTreeWalker(contentArea, NodeFilter.SHOW_TEXT, null, false);
+  var nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+
+  var lowerQuery = query.toLowerCase();
+  var firstMatch = null;
+
+  nodes.forEach(function(node) {
+    var text = node.textContent;
+    var lowerText = text.toLowerCase();
+    var idx = lowerText.indexOf(lowerQuery);
+    if (idx === -1) return;
+
+    var frag = document.createDocumentFragment();
+    var lastIdx = 0;
+    while (idx !== -1) {
+      frag.appendChild(document.createTextNode(text.substring(lastIdx, idx)));
+      var span = document.createElement('span');
+      span.className = 'search-highlight';
+      span.textContent = text.substring(idx, idx + query.length);
+      frag.appendChild(span);
+      if (!firstMatch) firstMatch = span;
+      lastIdx = idx + query.length;
+      idx = lowerText.indexOf(lowerQuery, lastIdx);
+    }
+    frag.appendChild(document.createTextNode(text.substring(lastIdx)));
+    node.parentNode.replaceChild(frag, node);
+  });
+
+  if (firstMatch) {
+    firstMatch.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+}
+</script>
+
+</body>
+</html>
